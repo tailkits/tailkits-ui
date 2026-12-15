@@ -1,0 +1,489 @@
+/*
+ * Tailkits UI v2: the CSS the sections' HTML reads (docs/UI-V2-PORT.md). Import it after
+ * Tailwind CSS v4:
+ *
+ *   @import "tailwindcss";
+ *   @import "./tailkits-v2.css";
+ *
+ * Three files of the library, in this order: the token names and their defaults, every --tk-
+ * shade derived from the shadcn names, and v2's theme (Chalk in light and in dark, the dark under
+ * the .dark class, as shadcn/ui does it). Change the shadcn names in the last part to restyle
+ * every section.
+ *
+ * Fonts: Newsreader (headlines) and Inter, SIL Open Font License 1.1. The @font-face rules read
+ * /fonts/: put Newsreader-Latin.woff2, Newsreader-Italic-Latin.woff2 and Inter-Latin.woff2 there,
+ * from https://tailkits.com/ui/iframe/assets/v2/fonts/, with OFL-Newsreader.txt and OFL-Inter.txt. Without
+ * them the text falls back to system fonts.
+ *
+ * shadcn/ui projects: npx shadcn@latest add https://tailkits.com/r/theme-v2.json does the same,
+ * and installs the two fonts as packages.
+ */
+
+/* ---------- token names and defaults (ui-library/styles/tokens.css) */
+:root {
+    /* ---------------------------------------------------------- shadcn */
+    --radius: 0.625rem;
+    --background: #fff;
+    --foreground: oklch(20.8% 0.042 265.755); /* slate-900 */
+    --card: #fff;
+    --card-foreground: oklch(37.1% 0 0); /* neutral-700 */
+    --popover: #fff;
+    --popover-foreground: oklch(37.1% 0 0); /* neutral-700 */
+    --primary: oklch(20.8% 0.042 265.755); /* slate-900 */
+    --primary-foreground: #fff;
+    --secondary: oklch(97% 0 0); /* neutral-100 */
+    --secondary-foreground: oklch(37.1% 0 0); /* neutral-700 */
+    --muted: oklch(98.5% 0 0); /* neutral-50 */
+    --muted-foreground: oklch(55.6% 0 0); /* neutral-500 */
+    --accent: oklch(97% 0 0); /* neutral-100 */
+    --accent-foreground: oklch(20.5% 0 0); /* neutral-900 */
+    --destructive: oklch(57.7% 0.245 27.325); /* red-600 */
+    --border: oklch(92.2% 0 0); /* neutral-200 */
+    --input: oklch(92.2% 0 0); /* neutral-200 */
+    --ring: #0f172a; /* slate-900 (v3 hex, as in the original focus shadow) */
+
+    /* ---------------------------------------------------------- ink: the cool slate text ramp */
+    --tk-ink-strong: oklch(27.9% 0.041 260.031); /* slate-800 */
+    --tk-ink: oklch(37.2% 0.044 257.287); /* slate-700 */
+    --tk-ink-soft: oklch(44.6% 0.043 257.281); /* slate-600: lead paragraphs */
+    --tk-ink-muted: oklch(55.4% 0.046 257.417); /* slate-500 */
+    --tk-ink-faint: oklch(55.4% 0.046 257.417); /* slate-500 (was slate-400, 2.63:1): icons, 4.76:1 on white */
+    --tk-title-start: var(--tk-ink-strong); /* gradient headline, top */
+    --tk-title-end: var(--tk-ink-soft); /* gradient headline, bottom */
+    --tk-logo: #334155; /* the placeholder "saaslandings" logo mark (svgs/logo.svg), slate-700 as v3 hex */
+
+    /* ---------------------------------------------------------- text: the neutral text ramp */
+    --tk-text-strong: oklch(20.5% 0 0); /* neutral-900 */
+    --tk-text-heading: oklch(26.9% 0 0); /* neutral-800 */
+    --tk-text-soft: oklch(43.9% 0 0); /* neutral-600 */
+    --tk-text-faint: oklch(55.6% 0 0); /* neutral-500 (was neutral-400, 2.58:1): small captions, 4.74:1 */
+    --tk-text-placeholder: oklch(87% 0 0); /* neutral-300 */
+
+    /* ---------------------------------------------------------- surfaces and fills */
+    --tk-surface: oklch(98.4% 0.003 247.858); /* slate-50 */
+    --tk-surface-2: oklch(96.8% 0.007 247.896); /* slate-100 */
+    --tk-surface-3: oklch(92.9% 0.013 255.508); /* slate-200 */
+    --tk-surface-4: oklch(86.9% 0.022 252.894); /* slate-300 */
+    --tk-surface-5: oklch(70.4% 0.04 256.788); /* slate-400: progress fills, hover pills */
+    --tk-fill: oklch(92.2% 0 0); /* neutral-200: tracks, small controls */
+    --tk-fill-strong: oklch(87% 0 0); /* neutral-300: separators, dots */
+    --tk-switch-off: oklch(70.8% 0 0); /* neutral-400 */
+    --tk-border-soft: oklch(97% 0 0); /* neutral-100 */
+    --tk-border-strong: oklch(87% 0 0); /* neutral-300 */
+
+    /* ---------------------------------------------------------- roles */
+    --tk-primary-hover: oklch(27.9% 0.041 260.031); /* slate-800 */
+    --tk-primary-foreground-muted: oklch(98.4% 0.003 247.858); /* slate-50 */
+    --tk-primary-foreground-faint: oklch(70.4% 0.04 256.788); /* slate-400: secondary text inside a primary button, 6.78:1 */
+    --tk-destructive-foreground: #fff;
+    --tk-destructive-soft: oklch(57.7% 0.245 27.325); /* red-600 (was red-500, 3.81:1): error text and border, 4.77:1 */
+    --tk-success: oklch(52.7% 0.154 150.069); /* green-700 (was green-500, 2.22:1): success text, active switch, 4.95:1 */
+    --tk-inverse: oklch(27.9% 0.041 260.031); /* slate-800: dark band */
+    --tk-inverse-foreground: #fff;
+    --tk-inverse-muted: oklch(96.8% 0.007 247.896); /* slate-100 */
+    --tk-brand: #6a6cc4; /* colour block in call-to-action/9; was #7c7fd9 (3.56:1 under white), darkened along its own hue (OKLCH L 63.4% to 57%), 4.61:1 */
+    --tk-brand-strong: #5c60c1; /* gradient end in call-to-action/7 */
+    --tk-brand-foreground: #fff;
+
+    /* ---------------------------------------------------------- tints: the pastel hero fades */
+    --tk-tint-1: #e9eaff;
+    --tk-tint-2: #e7fcff;
+    --tk-tint-3: #e9fffe;
+    --tk-tint-4: #f6ffe7;
+    --tk-tint-5: #ffede9;
+    --tk-tint-6: #f7e7ff;
+    --tk-tint-7: #e9ffdf;
+    --tk-tint-8: #dbf2ff;
+    --tk-tint-9: #fff8de;
+    --tk-tint-10: #d7e2ff;
+    --tk-tint-11: #fbe2ff;
+    --tk-tint-12: #fffde7;
+    --tk-tint-13: #fae7ff;
+    --tk-fade-muted: #fafafa; /* fade into a muted panel */
+    --tk-fade-surface: #f1f5f9; /* fade into a surface-2 panel */
+    --tk-fade-surface-half: oklab(96.826% -0.002579 -0.0063498 / 0.5); /* the same at 50%, as Tailwind pre-mixed it */
+    /* spectrum: the multi-hue highlight gradients (featured cards) */
+    --tk-spectrum-1: oklch(97.7% 0.017 320.058); /* fuchsia-50 */
+    --tk-spectrum-2: oklch(98.4% 0.014 180.72); /* teal-50 */
+    --tk-spectrum-3: oklch(98.4% 0.019 200.873); /* cyan-50 */
+    --tk-spectrum-4: oklch(95.2% 0.037 318.852); /* fuchsia-100 */
+    --tk-spectrum-5: oklch(95.3% 0.051 180.801); /* teal-100 */
+    --tk-spectrum-6: oklch(96.7% 0.067 122.328); /* lime-100 */
+
+    /* ---------------------------------------------------------- shadows */
+    --tk-shadow-xs: 0 0.5px 3px 0px #00000026;
+    --tk-shadow-sm: 0 2px 10px 0px #0000000d;
+    --tk-shadow-md: 0 2px 10px 0px #00000026;
+    --tk-shadow-float: 0 1px 6px 0px #00000026;
+    --tk-shadow-glow: 0 0px 12px 1px #0000000d;
+    --tk-shadow-outline: 0 0px 2px 0px #0000001a;
+    --tk-shadow-popover: 0 0px 10px 0px #0000001a;
+    --tk-focus-ring: #0f172a40; /* --ring at 25% */
+    --tk-shadow-focus: 0 0px 0px 2px var(--tk-focus-ring), var(--tk-shadow-sm);
+    --tk-shadow-focus-wide: 0 0px 0px 2px var(--tk-focus-ring), 0 2px 10px 3px #0000000d;
+    --tk-shadow-focus-destructive: 0 0px 0px 2px #ef444440, var(--tk-shadow-sm);
+    --tk-shadow-highlight: 0 0px 10px 0px #4338ca1a, 0 0px 0px 3px #4338ca1a;
+
+    /* ---------------------------------------------------------- radius */
+    --tk-radius-xl: calc(var(--radius) * 1.2); /* 0.75rem */
+    --tk-radius-2xl: calc(var(--radius) * 1.6); /* 1rem */
+    --tk-radius-3xl: calc(var(--radius) * 2.4); /* 1.5rem */
+
+    /* ---------------------------------------------------------- motion */
+    --tk-duration-fast: 150ms;
+    --tk-duration-base: 250ms;
+    --tk-duration-slow: 400ms;
+    --tk-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --tk-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --tk-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+    /* Damped springs as linear(): stiffness 120 / damping 14 (zeta 0.64, 7% overshoot)
+       and stiffness 380 / damping 31 (zeta 0.8, 1.6% overshoot). Use each with its duration. */
+    --tk-spring-gentle: linear(0, 0.0333, 0.1175, 0.2324, 0.3616, 0.4928, 0.6172, 0.7289, 0.8246, 0.9032, 0.9646, 1.0101, 1.0415, 1.0611, 1.071, 1.0735, 1.0707, 1.0642, 1.0557, 1.0461, 1.0365, 1.0274, 1.0193, 1.0123, 1.0067, 1.0023, 0.999, 0.9968, 0.9954, 0.9947, 1);
+    --tk-spring-gentle-duration: 750ms;
+    --tk-spring-snappy: linear(0, 0.0229, 0.0811, 0.1613, 0.2535, 0.3499, 0.4451, 0.5355, 0.6185, 0.6928, 0.7578, 0.8135, 0.8604, 0.8991, 0.9304, 0.9552, 0.9745, 0.989, 0.9995, 1.0069, 1.0117, 1.0146, 1.016, 1.0162, 1.0157, 1.0147, 1.0133, 1.0118, 1.0102, 1.0087, 1);
+    --tk-spring-snappy-duration: 350ms;
+}
+
+/* Reduced motion: every duration collapses to 0.01ms (not 0, so transitionend
+   and animationend still fire for scripts that wait on them). */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --tk-duration-fast: 0.01ms;
+        --tk-duration-base: 0.01ms;
+        --tk-duration-slow: 0.01ms;
+        --tk-spring-gentle-duration: 0.01ms;
+        --tk-spring-snappy-duration: 0.01ms;
+    }
+}
+
+/* Utilities: bg-primary, text-muted-foreground, border-border, from-tk-tint-1,
+   shadow-tk-sm, rounded-tk-2xl, ease-tk-standard, duration-(--tk-duration-base) ... */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-tk-ink-strong: var(--tk-ink-strong);
+    --color-tk-ink: var(--tk-ink);
+    --color-tk-ink-soft: var(--tk-ink-soft);
+    --color-tk-ink-muted: var(--tk-ink-muted);
+    --color-tk-ink-faint: var(--tk-ink-faint);
+    --color-tk-logo: var(--tk-logo);
+    --color-tk-title-start: var(--tk-title-start);
+    --color-tk-title-end: var(--tk-title-end);
+    --color-tk-text-strong: var(--tk-text-strong);
+    --color-tk-text-heading: var(--tk-text-heading);
+    --color-tk-text-soft: var(--tk-text-soft);
+    --color-tk-text-faint: var(--tk-text-faint);
+    --color-tk-text-placeholder: var(--tk-text-placeholder);
+    --color-tk-surface: var(--tk-surface);
+    --color-tk-surface-2: var(--tk-surface-2);
+    --color-tk-surface-3: var(--tk-surface-3);
+    --color-tk-surface-4: var(--tk-surface-4);
+    --color-tk-surface-5: var(--tk-surface-5);
+    --color-tk-fill: var(--tk-fill);
+    --color-tk-fill-strong: var(--tk-fill-strong);
+    --color-tk-switch-off: var(--tk-switch-off);
+    --color-tk-border-soft: var(--tk-border-soft);
+    --color-tk-border-strong: var(--tk-border-strong);
+    --color-tk-primary-hover: var(--tk-primary-hover);
+    --color-tk-primary-foreground-muted: var(--tk-primary-foreground-muted);
+    --color-tk-primary-foreground-faint: var(--tk-primary-foreground-faint);
+    --color-tk-destructive-foreground: var(--tk-destructive-foreground);
+    --color-tk-destructive-soft: var(--tk-destructive-soft);
+    --color-tk-success: var(--tk-success);
+    --color-tk-inverse: var(--tk-inverse);
+    --color-tk-inverse-foreground: var(--tk-inverse-foreground);
+    --color-tk-inverse-muted: var(--tk-inverse-muted);
+    --color-tk-brand: var(--tk-brand);
+    --color-tk-brand-strong: var(--tk-brand-strong);
+    --color-tk-brand-foreground: var(--tk-brand-foreground);
+    --color-tk-tint-1: var(--tk-tint-1);
+    --color-tk-tint-2: var(--tk-tint-2);
+    --color-tk-tint-3: var(--tk-tint-3);
+    --color-tk-tint-4: var(--tk-tint-4);
+    --color-tk-tint-5: var(--tk-tint-5);
+    --color-tk-tint-6: var(--tk-tint-6);
+    --color-tk-tint-7: var(--tk-tint-7);
+    --color-tk-tint-8: var(--tk-tint-8);
+    --color-tk-tint-9: var(--tk-tint-9);
+    --color-tk-tint-10: var(--tk-tint-10);
+    --color-tk-tint-11: var(--tk-tint-11);
+    --color-tk-tint-12: var(--tk-tint-12);
+    --color-tk-tint-13: var(--tk-tint-13);
+    --color-tk-fade-muted: var(--tk-fade-muted);
+    --color-tk-fade-surface: var(--tk-fade-surface);
+    --color-tk-fade-surface-half: var(--tk-fade-surface-half);
+    --color-tk-spectrum-1: var(--tk-spectrum-1);
+    --color-tk-spectrum-2: var(--tk-spectrum-2);
+    --color-tk-spectrum-3: var(--tk-spectrum-3);
+    --color-tk-spectrum-4: var(--tk-spectrum-4);
+    --color-tk-spectrum-5: var(--tk-spectrum-5);
+    --color-tk-spectrum-6: var(--tk-spectrum-6);
+
+    --shadow-tk-xs: var(--tk-shadow-xs);
+    --shadow-tk-sm: var(--tk-shadow-sm);
+    --shadow-tk-md: var(--tk-shadow-md);
+    --shadow-tk-float: var(--tk-shadow-float);
+    --shadow-tk-glow: var(--tk-shadow-glow);
+    --shadow-tk-outline: var(--tk-shadow-outline);
+    --shadow-tk-popover: var(--tk-shadow-popover);
+    --shadow-tk-focus: var(--tk-shadow-focus);
+    --shadow-tk-focus-wide: var(--tk-shadow-focus-wide);
+    --shadow-tk-focus-destructive: var(--tk-shadow-focus-destructive);
+    --shadow-tk-highlight: var(--tk-shadow-highlight);
+
+    --radius-tk: var(--radius);
+    --radius-tk-xl: var(--tk-radius-xl);
+    --radius-tk-2xl: var(--tk-radius-2xl);
+    --radius-tk-3xl: var(--tk-radius-3xl);
+
+    --ease-tk-standard: var(--tk-ease-standard);
+    --ease-tk-emphasized: var(--tk-ease-emphasized);
+    --ease-tk-exit: var(--tk-ease-exit);
+    --ease-tk-spring-gentle: var(--tk-spring-gentle);
+    --ease-tk-spring-snappy: var(--tk-spring-snappy);
+}
+
+/* ---------- every --tk- shade, derived from the shadcn names (ui-library/themes/tailkits-derive.css) */
+:root {
+    /* ink: cool text ramp */
+    --tk-ink-strong: color-mix(in oklab, var(--foreground) 90%, var(--background));
+    --tk-ink: color-mix(in oklab, var(--foreground) 78%, var(--background));
+    --tk-ink-soft: color-mix(in oklab, var(--foreground) 55%, var(--muted-foreground));
+    --tk-ink-muted: var(--muted-foreground);
+    --tk-ink-faint: color-mix(in oklab, var(--muted-foreground) 85%, var(--background));
+    --tk-logo: var(--tk-ink);
+    --tk-title-start: var(--foreground);
+    --tk-title-end: color-mix(in oklab, var(--primary) 55%, var(--foreground));
+
+    /* text: neutral text ramp */
+    --tk-text-strong: var(--foreground);
+    --tk-text-heading: color-mix(in oklab, var(--foreground) 60%, var(--card-foreground));
+    --tk-text-soft: color-mix(in oklab, var(--card-foreground) 55%, var(--muted-foreground));
+    --tk-text-faint: var(--muted-foreground);
+    --tk-text-placeholder: color-mix(in oklab, var(--muted-foreground) 55%, var(--background));
+
+    /* surfaces and fills */
+    --tk-surface: color-mix(in oklab, var(--muted) 55%, var(--background));
+    --tk-surface-2: var(--muted);
+    --tk-surface-3: color-mix(in oklab, var(--muted) 90%, var(--foreground));
+    --tk-surface-4: color-mix(in oklab, var(--muted) 80%, var(--foreground));
+    --tk-surface-5: color-mix(in oklab, var(--muted-foreground) 85%, var(--background)); /* fills: progress bars, hover pills */
+    --tk-fill: color-mix(in oklab, var(--muted) 90%, var(--foreground));
+    --tk-fill-strong: color-mix(in oklab, var(--muted) 80%, var(--foreground));
+    --tk-switch-off: color-mix(in oklab, var(--muted-foreground) 75%, var(--background));
+    --tk-border-soft: color-mix(in oklab, var(--border) 55%, var(--background));
+    --tk-border-strong: color-mix(in oklab, var(--border) 75%, var(--foreground));
+
+    /* roles */
+    --tk-success: color-mix(in oklab, oklch(72.3% 0.219 149.579) 55%, var(--foreground)); /* green, pulled toward the text colour */
+    --tk-primary-hover: color-mix(in oklab, var(--primary) 88%, var(--background));
+    --tk-primary-foreground-muted: color-mix(in oklab, var(--primary-foreground) 85%, var(--primary));
+    --tk-primary-foreground-faint: color-mix(in oklab, var(--primary-foreground) 90%, var(--primary)); /* secondary text inside a primary button: close to the label, as mid-tone primaries leave little room above 4.5:1 */
+    /* shadcn's primary-foreground, pushed toward the page extreme on its own side: near-white
+       becomes white on light themes (violet: 4.35 to 4.83 on red-600), near-black stays dark on dark ones. */
+    --tk-destructive-foreground: color-mix(in oklab, var(--primary-foreground) 40%, var(--background));
+    --tk-destructive-soft: color-mix(in oklab, var(--destructive) 80%, var(--foreground)); /* darker on light themes, lighter on dark */
+    --tk-inverse: color-mix(in oklab, var(--foreground) 90%, var(--background));
+    --tk-inverse-foreground: var(--background);
+    --tk-inverse-muted: color-mix(in oklab, var(--background) 82%, var(--foreground));
+    --tk-brand: color-mix(in oklab, var(--primary) 72%, var(--foreground)); /* a deeper primary, so a primary button inside still shows */
+    --tk-brand-strong: color-mix(in oklab, var(--primary) 55%, var(--foreground));
+    --tk-brand-foreground: var(--primary-foreground);
+
+    /* tints and fades: the theme's chart colours, washed into the background */
+    --tk-tint-1: color-mix(in oklab, var(--chart-1, var(--primary)) 14%, var(--background));
+    --tk-tint-2: color-mix(in oklab, var(--chart-2, var(--primary)) 10%, var(--background));
+    --tk-tint-3: color-mix(in oklab, var(--chart-3, var(--primary)) 12%, var(--background));
+    --tk-tint-4: color-mix(in oklab, var(--chart-4, var(--primary)) 10%, var(--background));
+    --tk-tint-5: color-mix(in oklab, var(--chart-5, var(--primary)) 12%, var(--background));
+    --tk-tint-6: color-mix(in oklab, var(--chart-1, var(--primary)) 10%, var(--background));
+    --tk-tint-7: color-mix(in oklab, var(--chart-2, var(--primary)) 14%, var(--background));
+    --tk-tint-8: color-mix(in oklab, var(--chart-3, var(--primary)) 10%, var(--background));
+    --tk-tint-9: color-mix(in oklab, var(--chart-4, var(--primary)) 12%, var(--background));
+    --tk-tint-10: color-mix(in oklab, var(--chart-5, var(--primary)) 14%, var(--background));
+    --tk-tint-11: color-mix(in oklab, var(--chart-1, var(--primary)) 12%, var(--background));
+    --tk-tint-12: color-mix(in oklab, var(--chart-3, var(--primary)) 8%, var(--background));
+    --tk-tint-13: color-mix(in oklab, var(--chart-4, var(--primary)) 8%, var(--background));
+    --tk-fade-muted: var(--muted);
+    --tk-fade-surface: var(--tk-surface-2);
+    --tk-fade-surface-half: color-mix(in oklab, var(--tk-surface-2) 50%, transparent);
+    --tk-spectrum-1: color-mix(in oklab, var(--chart-1, var(--primary)) 8%, var(--background));
+    --tk-spectrum-2: color-mix(in oklab, var(--chart-2, var(--primary)) 8%, var(--background));
+    --tk-spectrum-3: color-mix(in oklab, var(--chart-3, var(--primary)) 8%, var(--background));
+    --tk-spectrum-4: color-mix(in oklab, var(--chart-1, var(--primary)) 18%, var(--background));
+    --tk-spectrum-5: color-mix(in oklab, var(--chart-2, var(--primary)) 18%, var(--background));
+    --tk-spectrum-6: color-mix(in oklab, var(--chart-3, var(--primary)) 18%, var(--background));
+
+    /* focus and highlight follow --ring, --destructive and --primary */
+    --tk-focus-ring: color-mix(in oklab, var(--ring) 50%, transparent);
+    --tk-shadow-focus-destructive: 0 0px 0px 2px color-mix(in oklab, var(--destructive) 25%, transparent), var(--tk-shadow-sm);
+    --tk-shadow-highlight: 0 0px 10px 0px color-mix(in oklab, var(--primary) 12%, transparent), 0 0px 0px 3px color-mix(in oklab, var(--primary) 12%, transparent);
+}
+
+/* The page itself, and the typography plugin's prose colours (blog-content). */
+:where(html) {
+    background-color: var(--background);
+    color: var(--foreground);
+}
+.prose {
+    --tw-prose-body: var(--card-foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-lead: var(--muted-foreground);
+    --tw-prose-links: var(--primary);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-counters: var(--muted-foreground);
+    --tw-prose-bullets: var(--muted-foreground);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-quote-borders: var(--border);
+    --tw-prose-captions: var(--muted-foreground);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-pre-code: var(--foreground);
+    --tw-prose-pre-bg: var(--muted);
+    --tw-prose-th-borders: var(--border);
+    --tw-prose-td-borders: var(--border);
+}
+
+/* ---------- v2's theme (ui-library/v2/src/theme.css) */
+/* Newsreader and Inter: SIL Open Font License 1.1, with the licences next to the files
+   (OFL-Newsreader.txt, OFL-Inter.txt). Both are variable fonts, Latin subset. */
+@font-face {
+    font-family: "Newsreader";
+    src: url("/fonts/Newsreader-Latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Newsreader";
+    src: url("/fonts/Newsreader-Italic-Latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-Latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Dark mode follows the `.dark` class on an ancestor (shadcn/ui's convention). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    /* ---------------------------------------------------------- fonts */
+    --tk-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --tk-font-heading: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif; /* headlines, prices, quotes: weight 400, upright (no italic phrase since 2026-12-07) */
+
+    /* ---------------------------------------------------------- shadcn names */
+    --background: #fafafa;
+    --foreground: #1b1a17;
+    --card: #ffffff;
+    --card-foreground: #1b1a17;
+    --popover: #ffffff;
+    --popover-foreground: #1b1a17;
+    --primary: #1b1a17;
+    --primary-foreground: #fbfaf5;
+    --secondary: #ffffff;
+    --secondary-foreground: #1b1a17;
+    --muted: #efefef;
+    --muted-foreground: #55544d;
+    --accent: #ffdcae;
+    --accent-foreground: #4a2e08;
+    --border: #1b1a1722;
+    --input: #1b1a1726;
+    --ring: #1b1a17;
+    --radius: 10px;
+    --chart-1: #f0cd7a;
+    --chart-2: #9fd6dc;
+    --chart-3: #c3aee6;
+    --chart-4: #ffd0e4;
+    --chart-5: #bfece3;
+
+    /* ---------------------------------------------------------- v2's own */
+    --tk-faint: #6b6a61; /* notes, captions, placeholders in fields */
+    --tk-nav-ink: #3a3933; /* the navbar's links */
+    --tk-secondary-line: #1b1a1726; /* the line of a quiet button and of a field */
+    --tk-ph-bg: #fdfdfd; /* the placeholder of a picture you supply */
+    --tk-ph-line: #1b1a1738;
+    --tk-ph-shadow: 0 30px 60px -34px #1b1a1766;
+    --tk-deep-shadow: 0 40px 90px -30px #1b1a1773;
+    --tk-float-shadow: 0 0 0 1px #1b1a170f, 0 12px 30px -16px #1b1a1740;
+    --tk-tray: #ffffff73; /* a glassy tray on a coloured ground */
+    --tk-tray-line: #ffffffb3;
+    --tk-av-1: #e9e5d8; /* the fills of initials avatars */
+    --tk-av-2: #dcdfce;
+    --tk-av-3: #e6d7da;
+}
+
+.dark {
+    --background: #141414;
+    --foreground: #f0f0f0;
+    --card: #202020;
+    --card-foreground: #f0f0f0;
+    --popover: #202020;
+    --popover-foreground: #f0f0f0;
+    --primary: #f0f0f0;
+    --primary-foreground: #141414;
+    --secondary: #ffffff12;
+    --secondary-foreground: #f0f0f0;
+    --muted: #232323;
+    --muted-foreground: #c0c0c0;
+    --accent: #4a3418;
+    --accent-foreground: #ffdcae;
+    --border: #ffffff24;
+    --input: #ffffff3d;
+    --ring: #f0f0f0;
+
+    --tk-faint: #9a9a9a;
+    --tk-nav-ink: #dadada;
+    --tk-secondary-line: #ffffff3d;
+    --tk-ph-bg: #1b1b1b;
+    --tk-ph-line: #ffffff3d;
+    --tk-ph-shadow: 0 30px 60px -34px #000000e6;
+    --tk-deep-shadow: 0 40px 90px -30px #000000f2;
+    --tk-float-shadow: 0 0 0 1px #ffffff1a, 0 12px 30px -16px #000000b3;
+    --tk-tray: #ffffff14;
+    --tk-tray-line: #ffffff26;
+    --tk-av-1: #3b312a;
+    --tk-av-2: #343729;
+    --tk-av-3: #3c2e33;
+}
+
+/* Utilities: font-heading, font-sans, text-tk-faint, bg-tk-ph-bg, shadow-tk-float, ... */
+@theme inline {
+    --font-sans: var(--tk-font-sans);
+    --font-heading: var(--tk-font-heading);
+    --color-tk-faint: var(--tk-faint);
+    --color-tk-nav-ink: var(--tk-nav-ink);
+    --color-tk-secondary-line: var(--tk-secondary-line);
+    --color-tk-ph-bg: var(--tk-ph-bg);
+    --color-tk-ph-line: var(--tk-ph-line);
+    --color-tk-tray: var(--tk-tray);
+    --color-tk-tray-line: var(--tk-tray-line);
+    --color-tk-av-1: var(--tk-av-1);
+    --color-tk-av-2: var(--tk-av-2);
+    --color-tk-av-3: var(--tk-av-3);
+    --shadow-tk-ph: var(--tk-ph-shadow);
+    --shadow-tk-deep: var(--tk-deep-shadow);
+    --shadow-tk-float: var(--tk-float-shadow);
+}

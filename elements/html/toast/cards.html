@@ -1,0 +1,140 @@
+<div class="flex w-full max-w-90 min-w-0 flex-col gap-4">
+  <div
+    id="toast-card-saved"
+    data-toast-item=""
+    data-duration="5000"
+    role="status"
+    class="pointer-events-auto flex w-90 max-w-full items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card py-3.5 pr-2.5 pl-4 text-left shadow-tk-float"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="mt-px size-[18px] shrink-0 text-tk-good"
+    >
+      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.8 2.8L16 9.5"></path>
+    </svg>
+    <div class="grid min-w-0 flex-auto gap-0.5">
+      <p class="text-sm/5 font-semibold text-foreground">Changes saved</p>
+      <p class="text-sm/5 text-muted-foreground">Your profile is up to date.</p>
+    </div>
+    <button
+      type="button"
+      data-dismiss=""
+      aria-label="Dismiss"
+      class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 -mt-1 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        class="size-4"
+      >
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <div
+    id="toast-card-upload"
+    data-toast-item=""
+    data-duration="5000"
+    role="alert"
+    class="pointer-events-auto flex w-90 max-w-full items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card py-3.5 pr-2.5 pl-4 text-left shadow-tk-float"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="mt-px size-[18px] shrink-0 text-destructive"
+    >
+      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V13M12 16v.5"></path>
+    </svg>
+    <div class="grid min-w-0 flex-auto gap-0.5">
+      <p class="text-sm/5 font-semibold text-foreground">The upload stopped</p>
+      <p class="text-sm/5 text-muted-foreground">logo.svg is larger than 1 MB.</p>
+      <button
+        type="button"
+        class="mt-1.5 cursor-pointer justify-self-start rounded-sm text-sm/5 font-semibold text-foreground outline-offset-2 outline-ring hover:underline focus-visible:outline-2"
+      >
+        Try again
+      </button>
+    </div>
+    <button
+      type="button"
+      data-dismiss=""
+      aria-label="Dismiss"
+      class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 -mt-1 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        class="size-4"
+      >
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <div
+    id="toast-card-version"
+    data-toast-item=""
+    data-duration="5000"
+    role="status"
+    class="pointer-events-auto flex w-90 max-w-full items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card py-3.5 pr-2.5 pl-4 text-left shadow-tk-float"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="mt-px size-[18px] shrink-0 text-foreground"
+    >
+      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.5v.5"></path>
+    </svg>
+    <div class="grid min-w-0 flex-auto gap-0.5">
+      <p class="text-sm/5 font-semibold text-foreground">A new version is ready</p>
+      <p class="text-sm/5 text-muted-foreground">Reload to get version 2.4.</p>
+      <button
+        type="button"
+        class="mt-1.5 cursor-pointer justify-self-start rounded-sm text-sm/5 font-semibold text-foreground outline-offset-2 outline-ring hover:underline focus-visible:outline-2"
+      >
+        Reload
+      </button>
+    </div>
+    <button
+      type="button"
+      data-dismiss=""
+      aria-label="Dismiss"
+      class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 -mt-1 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        class="size-4"
+      >
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+</div>

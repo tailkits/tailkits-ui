@@ -1,0 +1,149 @@
+<div class="flex min-h-88 w-full max-w-xl items-stretch justify-end rounded-[calc(var(--radius)*1.4)] bg-black/70 p-2">
+  <dialog
+    id="drawer-open"
+    data-tk="drawer"
+    aria-labelledby="drawer-open-title"
+    class="max-h-none overflow-hidden rounded-[calc(var(--radius)*2)] bg-card p-0 text-left text-card-foreground shadow-tk-deep backdrop:bg-black/70 dark:shadow-[0_0_0_1px_var(--border),var(--tk-deep-shadow)] static m-0 h-auto w-full max-w-80"
+    open=""
+    inert=""
+  >
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between gap-3 pt-4 pr-3 pb-3 pl-5">
+        <h2 id="drawer-open-title" class="font-heading text-2xl/[1.2] font-normal tracking-[-0.015em] text-foreground">
+          Filters
+        </h2>
+        <button
+          type="button"
+          data-closes=""
+          aria-label="Close"
+          class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] text-muted-foreground outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            class="size-4"
+          >
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="grid flex-auto content-start gap-5 overflow-y-auto px-5 pt-1 pb-5">
+        <fieldset class="grid min-w-0 disabled:opacity-60 gap-2.5">
+          <legend class="p-0 mb-2.5 text-sm/5 font-medium text-muted-foreground">Category</legend>
+          <label
+            class="flex cursor-pointer items-start gap-2.5 text-sm/5 font-medium text-foreground has-disabled:cursor-not-allowed has-disabled:opacity-45"
+            ><span class="relative inline-grid size-[18px] shrink-0 place-items-center"
+              ><input
+                type="checkbox"
+                class="peer col-start-1 row-start-1 size-[18px] cursor-pointer appearance-none rounded-[calc(var(--radius)*0.5)] bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-offset-2 outline-ring checked:bg-primary checked:shadow-none focus-visible:outline-2 disabled:cursor-not-allowed aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+                checked="" /><svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="pointer-events-none col-start-1 row-start-1 size-3 text-primary-foreground opacity-0 peer-checked:opacity-100"
+              >
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path></svg></span
+            >Templates</label
+          ><label
+            class="flex cursor-pointer items-start gap-2.5 text-sm/5 font-medium text-foreground has-disabled:cursor-not-allowed has-disabled:opacity-45"
+            ><span class="relative inline-grid size-[18px] shrink-0 place-items-center"
+              ><input
+                type="checkbox"
+                class="peer col-start-1 row-start-1 size-[18px] cursor-pointer appearance-none rounded-[calc(var(--radius)*0.5)] bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-offset-2 outline-ring checked:bg-primary checked:shadow-none focus-visible:outline-2 disabled:cursor-not-allowed aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+                checked="" /><svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="pointer-events-none col-start-1 row-start-1 size-3 text-primary-foreground opacity-0 peer-checked:opacity-100"
+              >
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path></svg></span
+            >Components</label
+          ><label
+            class="flex cursor-pointer items-start gap-2.5 text-sm/5 font-medium text-foreground has-disabled:cursor-not-allowed has-disabled:opacity-45"
+            ><span class="relative inline-grid size-[18px] shrink-0 place-items-center"
+              ><input
+                type="checkbox"
+                class="peer col-start-1 row-start-1 size-[18px] cursor-pointer appearance-none rounded-[calc(var(--radius)*0.5)] bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-offset-2 outline-ring checked:bg-primary checked:shadow-none focus-visible:outline-2 disabled:cursor-not-allowed aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]" /><svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="pointer-events-none col-start-1 row-start-1 size-3 text-primary-foreground opacity-0 peer-checked:opacity-100"
+              >
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path></svg></span
+            >Boilerplates</label
+          >
+        </fieldset>
+      </div>
+      <div class="flex gap-2 border-t border-border px-5 pt-3 pb-5">
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+        >
+          Clear</button
+        ><button
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 flex-auto"
+        >
+          Show 42 results
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+<script>
+  (function () {
+    var parts = {
+      drawer: function drawer(root) {
+        const off = new AbortController();
+        document.addEventListener(
+          "click",
+          (event) => {
+            const opener = event.target.closest("[data-opens]");
+            if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) root.showModal();
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "click",
+          (event) => {
+            const target = event.target;
+            const closer = target.closest("[data-closes]");
+            // the drawer itself has no padding, so a click that lands on it is a click on the ground beside the panel
+            if (closer ? root.contains(closer) : target === root)
+              root.close(closer ? closer.getAttribute("data-closes") || "" : "");
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,245 @@
+<div class="flex flex-wrap items-start justify-center gap-5">
+  <div
+    id="menu-open-options"
+    role="menu"
+    class="m-0 max-w-[calc(100vw-1rem)] rounded-[calc(var(--radius)*1.4)] bg-card p-1 text-left text-foreground shadow-tk-float w-53"
+    aria-label="Options"
+  >
+    <button
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium text-tk-nav-ink outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        ></path>
+        <path d="m15 5 4 4"></path></svg
+      >Edit<span class="ml-auto pl-4 text-xs/4 font-normal text-tk-faint tabular-nums">⌘E</span></button
+    ><button
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0 bg-foreground/7 text-foreground"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg
+      >Duplicate<span class="ml-auto pl-4 text-xs/4 font-normal text-tk-faint tabular-nums">⌘D</span></button
+    ><button
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium text-tk-nav-ink outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 2v13"></path>
+        <path d="m16 6-4-4-4 4"></path>
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg
+      >Share
+    </button>
+    <div role="separator" class="-mx-1 my-1 h-px bg-border"></div>
+    <button
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium outline-none transition-colors hover:bg-foreground/7 focus-visible:bg-foreground/7 disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0 text-destructive hover:text-destructive focus-visible:text-destructive"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+        <path d="M3 6h18"></path>
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg
+      >Delete
+    </button>
+  </div>
+  <div
+    id="menu-open-view"
+    role="menu"
+    class="m-0 max-w-[calc(100vw-1rem)] rounded-[calc(var(--radius)*1.4)] bg-card p-1 text-left text-foreground shadow-tk-float w-49"
+    aria-label="View"
+  >
+    <div role="group" aria-label="Show as">
+      <div aria-hidden="true" class="px-3 pt-1.5 pb-1 text-xs/4 font-medium text-tk-faint">Show as</div>
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium text-tk-nav-ink outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+          <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+          <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+          <rect width="7" height="7" x="3" y="14" rx="1"></rect></svg
+        >Grid<svg
+          aria-hidden="true"
+          viewBox="-1 -1 18 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="ml-auto hidden group-aria-checked/row:block"
+        >
+          <path d="M3.5 8.5l3 3 6-7"></path>
+        </svg></button
+      ><button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium text-tk-nav-ink outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M21 9H3"></path>
+          <path d="M21 15H3"></path></svg
+        >Rows<svg
+          aria-hidden="true"
+          viewBox="-1 -1 18 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="ml-auto hidden group-aria-checked/row:block"
+        >
+          <path d="M3.5 8.5l3 3 6-7"></path>
+        </svg>
+      </button>
+    </div>
+    <div role="separator" class="-mx-1 my-1 h-px bg-border"></div>
+    <div role="group" aria-label="Sort by">
+      <div aria-hidden="true" class="px-3 pt-1.5 pb-1 text-xs/4 font-medium text-tk-faint">Sort by</div>
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium text-tk-nav-ink outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+      >
+        Newest<svg
+          aria-hidden="true"
+          viewBox="-1 -1 18 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="ml-auto hidden group-aria-checked/row:block"
+        >
+          <path d="M3.5 8.5l3 3 6-7"></path>
+        </svg></button
+      ><button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium text-tk-nav-ink outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+      >
+        Most used<svg
+          aria-hidden="true"
+          viewBox="-1 -1 18 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="ml-auto hidden group-aria-checked/row:block"
+        >
+          <path d="M3.5 8.5l3 3 6-7"></path>
+        </svg></button
+      ><button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        class="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-left text-sm/5 font-medium text-tk-nav-ink outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:bg-foreground/7 focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-45 aria-checked:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+        disabled=""
+      >
+        Price<svg
+          aria-hidden="true"
+          viewBox="-1 -1 18 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="ml-auto hidden group-aria-checked/row:block"
+        >
+          <path d="M3.5 8.5l3 3 6-7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,785 @@
+<div
+  data-tk="calendar"
+  data-mode="range"
+  data-month="2027-01"
+  data-from="2027-01-11"
+  data-to="2027-01-15"
+  data-today="2026-12-24"
+  data-week-start="1"
+  role="group"
+  aria-label="From and to"
+  lang="en-GB"
+  class="grid w-75 max-w-full gap-3 text-left [--calendar-band:color-mix(in_oklab,var(--foreground)_7%,transparent)] [--calendar-today:color-mix(in_oklab,var(--foreground)_24%,transparent)] rounded-[calc(var(--radius)*1.6)] bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]"
+>
+  <div class="flex items-center justify-between gap-3 pl-2">
+    <p data-calendar-title="" aria-live="polite" class="font-heading text-xl/[1.2] tracking-[-0.01em] text-foreground">
+      January 2027
+    </p>
+    <span class="flex gap-1.5"
+      ><button
+        type="button"
+        data-calendar-step="-1"
+        aria-label="Month before"
+        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full bg-foreground/11 text-muted-foreground outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-3.5"
+        >
+          <path d="m15 6-6 6 6 6"></path>
+        </svg></button
+      ><button
+        type="button"
+        data-calendar-step="1"
+        aria-label="Month after"
+        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full bg-foreground/11 text-muted-foreground outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-3.5"
+        >
+          <path d="m9 6 6 6-6 6"></path>
+        </svg></button
+    ></span>
+  </div>
+  <div class="grid grid-cols-7 gap-y-0.5">
+    <span aria-hidden="true" class="grid h-7 place-items-center text-xs/4 font-medium text-tk-faint">Mo</span
+    ><span aria-hidden="true" class="grid h-7 place-items-center text-xs/4 font-medium text-tk-faint">Tu</span
+    ><span aria-hidden="true" class="grid h-7 place-items-center text-xs/4 font-medium text-tk-faint">We</span
+    ><span aria-hidden="true" class="grid h-7 place-items-center text-xs/4 font-medium text-tk-faint">Th</span
+    ><span aria-hidden="true" class="grid h-7 place-items-center text-xs/4 font-medium text-tk-faint">Fr</span
+    ><span aria-hidden="true" class="grid h-7 place-items-center text-xs/4 font-medium text-tk-faint">Sa</span
+    ><span aria-hidden="true" class="grid h-7 place-items-center text-xs/4 font-medium text-tk-faint">Su</span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2026-12-28"
+        data-outside=""
+        aria-label="Monday, 28 December 2026"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        28
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2026-12-29"
+        data-outside=""
+        aria-label="Tuesday, 29 December 2026"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        29
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2026-12-30"
+        data-outside=""
+        aria-label="Wednesday, 30 December 2026"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        30
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2026-12-31"
+        data-outside=""
+        aria-label="Thursday, 31 December 2026"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        31
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-01"
+        aria-label="Friday, 1 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        1
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-02"
+        aria-label="Saturday, 2 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        2
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-03"
+        aria-label="Sunday, 3 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        3
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-04"
+        aria-label="Monday, 4 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        4
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-05"
+        aria-label="Tuesday, 5 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        5
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-06"
+        aria-label="Wednesday, 6 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        6
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-07"
+        aria-label="Thursday, 7 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        7
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-08"
+        aria-label="Friday, 8 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        8
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-09"
+        aria-label="Saturday, 9 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        9
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-10"
+        aria-label="Sunday, 10 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        10
+      </button></span
+    ><span
+      data-range="start"
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-11"
+        aria-label="Monday, 11 January 2027"
+        aria-pressed="true"
+        tabindex="0"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        11
+      </button></span
+    ><span
+      data-range="middle"
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-12"
+        aria-label="Tuesday, 12 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        12
+      </button></span
+    ><span
+      data-range="middle"
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-13"
+        aria-label="Wednesday, 13 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        13
+      </button></span
+    ><span
+      data-range="middle"
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-14"
+        aria-label="Thursday, 14 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        14
+      </button></span
+    ><span
+      data-range="end"
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-15"
+        aria-label="Friday, 15 January 2027"
+        aria-pressed="true"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        15
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-16"
+        aria-label="Saturday, 16 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        16
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-17"
+        aria-label="Sunday, 17 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        17
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-18"
+        aria-label="Monday, 18 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        18
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-19"
+        aria-label="Tuesday, 19 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        19
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-20"
+        aria-label="Wednesday, 20 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        20
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-21"
+        aria-label="Thursday, 21 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        21
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-22"
+        aria-label="Friday, 22 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        22
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-23"
+        aria-label="Saturday, 23 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        23
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-24"
+        aria-label="Sunday, 24 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        24
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-25"
+        aria-label="Monday, 25 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        25
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-26"
+        aria-label="Tuesday, 26 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        26
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-27"
+        aria-label="Wednesday, 27 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        27
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-28"
+        aria-label="Thursday, 28 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        28
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-29"
+        aria-label="Friday, 29 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        29
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-30"
+        aria-label="Saturday, 30 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        30
+      </button></span
+    ><span
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-01-31"
+        aria-label="Sunday, 31 January 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        31
+      </button></span
+    ><span
+      hidden=""
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-02-01"
+        data-outside=""
+        aria-label="Monday, 1 February 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        1
+      </button></span
+    ><span
+      hidden=""
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-02-02"
+        data-outside=""
+        aria-label="Tuesday, 2 February 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        2
+      </button></span
+    ><span
+      hidden=""
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-02-03"
+        data-outside=""
+        aria-label="Wednesday, 3 February 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        3
+      </button></span
+    ><span
+      hidden=""
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-02-04"
+        data-outside=""
+        aria-label="Thursday, 4 February 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        4
+      </button></span
+    ><span
+      hidden=""
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-02-05"
+        data-outside=""
+        aria-label="Friday, 5 February 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        5
+      </button></span
+    ><span
+      hidden=""
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-02-06"
+        data-outside=""
+        aria-label="Saturday, 6 February 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        6
+      </button></span
+    ><span
+      hidden=""
+      class="grid data-[range=end]:bg-[linear-gradient(to_left,transparent_50%,var(--calendar-band)_50%)] data-[range=middle]:bg-(--calendar-band) data-[range=start]:bg-[linear-gradient(to_right,transparent_50%,var(--calendar-band)_50%)]"
+      ><button
+        type="button"
+        data-date="2027-02-07"
+        data-outside=""
+        aria-label="Sunday, 7 February 2027"
+        aria-pressed="false"
+        tabindex="-1"
+        class="grid h-9 w-full cursor-pointer place-items-center rounded-(--radius) text-sm/5 font-medium text-foreground tabular-nums outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-[current=date]:font-semibold aria-[current=date]:shadow-[inset_0_0_0_1px_var(--calendar-today)] data-outside:text-tk-faint"
+      >
+        7
+      </button></span
+    >
+  </div>
+  <div class="flex justify-end gap-2 border-t border-border pt-3">
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-2 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+      data-calendar-clear=""
+    >
+      Clear</button
+    ><button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-2 bg-primary text-primary-foreground hover:bg-primary/90"
+    >
+      Apply
+    </button>
+  </div>
+  <input type="hidden" name="stay" value="2027-01-11/2027-01-15" />
+</div>
+<script>
+  (function () {
+    var parts = {
+      calendar: function calendar(root) {
+        const off = new AbortController();
+        const title = root.querySelector("[data-calendar-title]");
+        const days = Array.from(root.querySelectorAll("button[data-date]"));
+        if (!title || !days.length) return () => {};
+        const field = root.querySelector('input[type="hidden"]');
+        const range = root.getAttribute("data-mode") === "range";
+        const first = Number(root.getAttribute("data-week-start") || 1);
+        const lang = root.getAttribute("lang") || document.documentElement.lang || "en";
+        const inWords = new Intl.DateTimeFormat(lang, {
+          month: "long",
+          year: "numeric",
+        });
+        const inFull = new Intl.DateTimeFormat(lang, { dateStyle: "full" });
+        const inShort = new Intl.DateTimeFormat(lang, {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+        const two = (n) => String(n).padStart(2, "0");
+        const iso = (date) => date.getFullYear() + "-" + two(date.getMonth() + 1) + "-" + two(date.getDate());
+        const parse = (text) => {
+          const part = text.split("-").map(Number);
+          return new Date(part[0], (part[1] || 1) - 1, part[2] || 1);
+        };
+        const today = root.getAttribute("data-today") || iso(new Date());
+        const min = root.getAttribute("data-min") || "";
+        const max = root.getAttribute("data-max") || "";
+        let from = root.getAttribute("data-from") || "";
+        let to = root.getAttribute("data-to") || "";
+        let month = parse((root.getAttribute("data-month") || from || today).slice(0, 7));
+        const draw = (focus) => {
+          const lead = (month.getDay() - first + 7) % 7;
+          const keys = days.map((_, i) => iso(new Date(month.getFullYear(), month.getMonth(), 1 - lead + i)));
+          const inside = (key) => key.slice(0, 7) === iso(month).slice(0, 7);
+          // the one day the Tab key reaches: the chosen one, or today, or the first of the month
+          const reach = focus || (from && inside(from) ? from : inside(today) ? today : iso(month));
+          title.textContent = inWords.format(month);
+          days.forEach((day, i) => {
+            const key = keys[i];
+            const cell = day.parentElement;
+            const outside = !inside(key);
+            const week = i - (i % 7);
+            // a week with no day of this month is not shown
+            cell.hidden = !inside(keys[week]) && !inside(keys[week + 6]);
+            day.setAttribute("data-date", key);
+            day.setAttribute("aria-label", inFull.format(parse(key)));
+            day.textContent = String(Number(key.slice(8)));
+            day.toggleAttribute("data-outside", outside);
+            day.setAttribute("aria-pressed", String(!outside && (key === from || key === to)));
+            if (key === today) day.setAttribute("aria-current", "date");
+            else day.removeAttribute("aria-current");
+            day.disabled = (min !== "" && key < min) || (max !== "" && key > max);
+            day.tabIndex = key === reach ? 0 : -1;
+            const band =
+              !outside && from && to && from !== to
+                ? key === from
+                  ? "start"
+                  : key === to
+                    ? "end"
+                    : key > from && key < to
+                      ? "middle"
+                      : ""
+                : "";
+            if (band) cell.setAttribute("data-range", band);
+            else cell.removeAttribute("data-range");
+          });
+          if (focus) {
+            const day = days.find((one) => one.getAttribute("data-date") === focus);
+            if (day) day.focus();
+          }
+        };
+        const commit = () => {
+          const value = range ? (from && to ? from + "/" + to : "") : from;
+          root.setAttribute("data-from", from);
+          root.setAttribute("data-to", to);
+          if (field) field.value = value;
+          const output = document.getElementById(root.getAttribute("data-output") || "");
+          if (output) {
+            const words = [from, to].filter(Boolean).map((key) => inShort.format(parse(key)));
+            output.textContent = words.length ? words.join(" to ") : output.getAttribute("data-placeholder") || "";
+          }
+          root.dispatchEvent(
+            new CustomEvent("calendar:change", {
+              bubbles: true,
+              detail: value,
+            }),
+          );
+          return value;
+        };
+        root.addEventListener(
+          "click",
+          (event) => {
+            const target = event.target;
+            const turn = target.closest("[data-calendar-step]");
+            if (turn) {
+              month = new Date(
+                month.getFullYear(),
+                month.getMonth() + Number(turn.getAttribute("data-calendar-step")),
+                1,
+              );
+              draw();
+              return;
+            }
+            if (target.closest("[data-calendar-clear]")) {
+              from = "";
+              to = "";
+              commit();
+              draw();
+              return;
+            }
+            const day = target.closest("button[data-date]");
+            if (!day || day.disabled) return;
+            const key = day.getAttribute("data-date") || "";
+            if (!range || !from || to) {
+              from = key;
+              to = "";
+            } else if (key < from) {
+              to = from;
+              from = key;
+            } else to = key;
+            if (key.slice(0, 7) !== iso(month).slice(0, 7)) month = parse(key.slice(0, 7));
+            const value = commit();
+            draw(key);
+            const over = root.closest("[popover]");
+            if (over && value && over.matches(":popover-open")) over.hidePopover();
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "keydown",
+          (event) => {
+            const day = event.target.closest("button[data-date]");
+            if (!day) return;
+            const at = parse(day.getAttribute("data-date") || today);
+            const inWeek = (at.getDay() - first + 7) % 7;
+            const by =
+              event.key === "ArrowLeft"
+                ? -1
+                : event.key === "ArrowRight"
+                  ? 1
+                  : event.key === "ArrowUp"
+                    ? -7
+                    : event.key === "ArrowDown"
+                      ? 7
+                      : event.key === "Home"
+                        ? -inWeek
+                        : event.key === "End"
+                          ? 6 - inWeek
+                          : 0;
+            const months = event.key === "PageUp" ? -1 : event.key === "PageDown" ? 1 : 0;
+            if (!by && !months) return;
+            event.preventDefault();
+            const next = new Date(at.getFullYear(), at.getMonth() + months, at.getDate() + by);
+            const key = iso(next);
+            if ((min !== "" && key < min) || (max !== "" && key > max)) return;
+            if (key.slice(0, 7) !== iso(month).slice(0, 7)) month = new Date(next.getFullYear(), next.getMonth(), 1);
+            draw(key);
+          },
+          { signal: off.signal },
+        );
+        draw();
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

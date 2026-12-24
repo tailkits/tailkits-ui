@@ -1,0 +1,38 @@
+<div class="grid w-full max-w-sm gap-6">
+  <div class="grid gap-2">
+    <div class="flex justify-between gap-3 text-sm/5 font-medium">
+      <span id="meter-storage" class="text-foreground">Storage</span
+      ><span class="text-muted-foreground tabular-nums">7.2 of 10 GB</span>
+    </div>
+    <div
+      role="meter"
+      aria-valuemin="0"
+      aria-valuemax="10"
+      aria-valuenow="7.2"
+      class="h-2 rounded-full bg-foreground/11"
+      aria-labelledby="meter-storage"
+      aria-valuetext="7.2 of 10 GB"
+    >
+      <div class="h-full rounded-full bg-primary" style="width: 72%"></div>
+    </div>
+    <p class="text-sm/5 text-tk-faint">2.8 GB left on the Solo plan.</p>
+  </div>
+  <div class="grid gap-2">
+    <div class="flex justify-between gap-3 text-sm/5 font-medium">
+      <span id="meter-calls" class="text-foreground">API calls</span
+      ><span class="text-muted-foreground tabular-nums">9,600 of 10,000</span>
+    </div>
+    <div
+      role="meter"
+      aria-valuemin="0"
+      aria-valuemax="10000"
+      aria-valuenow="9600"
+      class="h-2 rounded-full bg-foreground/11"
+      aria-labelledby="meter-calls"
+      aria-valuetext="9,600 of 10,000"
+    >
+      <div class="h-full rounded-full bg-destructive" style="width: 96%"></div>
+    </div>
+    <p class="text-sm/5 font-medium text-destructive">Almost at this month&#x27;s limit.</p>
+  </div>
+</div>

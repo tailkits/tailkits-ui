@@ -1,0 +1,19 @@
+<div class="grid w-full max-w-sm gap-2">
+  <div class="flex justify-between gap-3 text-sm/5 font-medium">
+    <span id="progress-installed" class="text-foreground">Sections installed</span
+    ><span class="text-muted-foreground tabular-nums">64%</span>
+  </div>
+  <div
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="64"
+    class="h-2 overflow-hidden rounded-full bg-foreground/11"
+    aria-labelledby="progress-installed"
+  >
+    <div
+      class="h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none"
+      style="width: 64%"
+    ></div>
+  </div>
+</div>

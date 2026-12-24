@@ -1,0 +1,197 @@
+<button
+  type="button"
+  class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+  popovertarget="popover-share"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 2v13"></path>
+    <path d="m16 6-4-4-4 4"></path>
+    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg
+  >Share
+</button>
+<div
+  id="popover-share"
+  role="dialog"
+  popover="auto"
+  data-tk="popover"
+  data-align="start"
+  class="m-0 max-w-[calc(100vw-1rem)] rounded-[calc(var(--radius)*1.6)] bg-card p-4 text-left text-foreground shadow-tk-float w-82"
+  aria-label="Share this page"
+>
+  <div class="grid gap-3">
+    <div class="grid gap-0.5">
+      <p class="text-sm/5 font-semibold text-foreground">Share this page</p>
+      <p class="text-sm/5 text-muted-foreground">Anyone with the link can look at it.</p>
+    </div>
+    <div
+      data-tk="input-group"
+      class="flex min-w-0 items-center gap-2 rounded-(--radius) bg-card px-3 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] has-[input:disabled]:bg-foreground/7 has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--foreground)] has-aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)] py-1.5"
+    >
+      <code data-copy-text="" class="min-w-0 flex-auto truncate font-mono text-sm/5 font-medium"
+        >tailkits.com/s/linden-7f2k</code
+      ><button
+        type="button"
+        data-copy=""
+        class="-mr-1.5 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius)*0.7)] py-1 text-sm/5 font-medium outline-offset-1 outline-ring transition-colors focus-visible:outline-2 [&_svg]:size-3.5 [&_svg]:shrink-0 bg-foreground/7 px-2.5 text-foreground hover:bg-foreground/11"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+          <path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"></path></svg
+        ><span data-copy-label="" aria-live="polite">Copy</span>
+      </button>
+    </div>
+    <label
+      class="flex cursor-pointer items-center justify-between gap-4 border-t border-border py-3 first:border-t-0 has-disabled:cursor-not-allowed [&:has(:disabled)>span]:opacity-45 -mb-3"
+      ><span class="grid min-w-0 gap-0.5 text-sm/5"
+        ><span class="font-medium text-foreground">Let people comment</span
+        ><span class="text-muted-foreground">Notes show beside the page.</span></span
+      ><input
+        type="checkbox"
+        role="switch"
+        class="relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-foreground/24 outline-offset-2 outline-ring transition-colors before:absolute before:top-[3px] before:left-[3px] before:size-[18px] before:rounded-full before:bg-card before:shadow-[0_1px_2px_rgb(0_0_0/0.2)] before:transition-transform checked:bg-foreground checked:before:translate-x-5 checked:before:bg-primary-foreground focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transition-none motion-reduce:before:transition-none"
+        name="comments"
+        checked=""
+    /></label>
+  </div>
+</div>
+<script>
+  (function () {
+    var parts = {
+      popover: function popover(root) {
+        if (!root.hasAttribute("popover")) return () => {};
+        const off = new AbortController();
+        const opener = () =>
+          root.id
+            ? document.querySelector('[popovertarget="' + root.id + '"], [data-popover="' + root.id + '"]')
+            : null;
+        const place = () => {
+          const button = opener();
+          if (!button) return;
+          const box = button.getBoundingClientRect();
+          const width = root.offsetWidth;
+          const height = root.offsetHeight;
+          const align = root.getAttribute("data-align");
+          const left =
+            align === "end" ? box.right - width : align === "center" ? box.left + box.width / 2 - width / 2 : box.left;
+          const under = box.bottom + 8;
+          const over = box.top - 8 - height;
+          root.style.left = Math.max(8, Math.min(left, window.innerWidth - width - 8)) + "px";
+          root.style.top = (under + height > window.innerHeight - 8 && over >= 8 ? over : under) + "px";
+        };
+        const whenOpen = () => {
+          if (root.matches(":popover-open")) place();
+        };
+        // hidden until it is in its place: the browser shows a popover before it tells the page
+        root.addEventListener(
+          "beforetoggle",
+          (event) => {
+            if (event.newState === "open") root.style.visibility = "hidden";
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "toggle",
+          (event) => {
+            if (event.newState !== "open") return;
+            place();
+            root.style.visibility = "";
+          },
+          { signal: off.signal },
+        );
+        window.addEventListener("resize", whenOpen, { signal: off.signal });
+        window.addEventListener("scroll", whenOpen, {
+          signal: off.signal,
+          capture: true,
+          passive: true,
+        });
+        // a card that opens when you point: a short wait both ways, so the pointer can cross the gap
+        let timer = 0;
+        const later = (open) => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(
+            () => {
+              if (open === root.matches(":popover-open")) return;
+              if (open) root.showPopover();
+              else root.hidePopover();
+            },
+            open ? 200 : 250,
+          );
+        };
+        const button = opener();
+        if (button && button.hasAttribute("data-hover")) {
+          for (const part of [button, root]) {
+            part.addEventListener("pointerenter", () => later(true), { signal: off.signal });
+            part.addEventListener("pointerleave", () => later(false), { signal: off.signal });
+          }
+          button.addEventListener("focus", () => later(true), { signal: off.signal });
+          button.addEventListener("blur", () => later(false), { signal: off.signal });
+        }
+        return () => {
+          window.clearTimeout(timer);
+          off.abort();
+        };
+      },
+      "input-group": function inputGroup(root) {
+        const off = new AbortController();
+        root.addEventListener(
+          "click",
+          (event) => {
+            const button = event.target.closest("button");
+            if (!button || !root.contains(button)) return;
+            const input = root.querySelector("input");
+            if (button.hasAttribute("data-reveal") && input) {
+              // "Show|Hide": what the button says while the password is hidden, and while it shows
+              const words = (button.getAttribute("data-reveal") || "Show|Hide").split("|");
+              const show = input.type === "password";
+              input.type = show ? "text" : "password";
+              button.setAttribute("aria-pressed", String(show));
+              button.textContent = words[show ? 1 : 0];
+            }
+            if (button.hasAttribute("data-copy") && navigator.clipboard) {
+              const marked = root.querySelector("[data-copy-text]");
+              const text =
+                button.getAttribute("data-copy") || (marked ? marked.textContent || "" : input ? input.value : "");
+              const label = button.querySelector("[data-copy-label]");
+              navigator.clipboard.writeText(text.trim()).then(() => {
+                if (!label) return;
+                const before = label.getAttribute("data-copy-label") || label.textContent || "";
+                label.setAttribute("data-copy-label", before);
+                label.textContent = "Copied";
+                window.setTimeout(() => {
+                  label.textContent = before;
+                }, 1600);
+              });
+            }
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

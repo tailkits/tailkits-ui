@@ -1,0 +1,31 @@
+<div class="grid min-w-0 gap-1.5 w-full max-w-sm">
+  <label class="text-sm/5 font-medium text-foreground" for="select-stack">Framework</label
+  ><span class="relative block min-w-0"
+    ><select
+      class="block w-full min-w-0 cursor-pointer appearance-none rounded-(--radius) bg-card py-2.5 pr-9 pl-3 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+      id="select-stack"
+      aria-describedby="select-stack-hint"
+    >
+      <option value="" disabled="" selected="">Choose a framework</option>
+      <optgroup label="React">
+        <option>Next.js</option>
+        <option>Remix</option>
+      </optgroup>
+      <optgroup label="Others">
+        <option>Astro</option>
+        <option>Laravel</option>
+      </optgroup></select
+    ><svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="pointer-events-none absolute top-3 right-3 size-4 text-tk-faint"
+    >
+      <path d="m6 9 6 6 6-6"></path></svg
+  ></span>
+  <p class="text-sm/5 text-tk-faint" id="select-stack-hint">The template is built for this one.</p>
+</div>

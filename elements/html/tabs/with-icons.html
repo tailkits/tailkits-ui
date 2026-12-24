@@ -1,0 +1,210 @@
+<div id="tabs-view" data-tk="tabs" class="grid min-w-0 gap-4 w-full max-w-md">
+  <div
+    role="tablist"
+    class="inline-flex max-w-full gap-1 justify-self-start overflow-x-auto bg-foreground/7 shadow-[inset_0_0_0_1px_var(--border)] rounded-[calc(var(--radius)*1.4)] p-1"
+    aria-label="View"
+  >
+    <button
+      type="button"
+      role="tab"
+      id="tabs-view-list-tab"
+      aria-controls="tabs-view-list"
+      aria-selected="false"
+      tabindex="-1"
+      data-value="list"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-(--radius) px-3 py-2 text-sm/5 font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-tk-float [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M21 9H3"></path>
+        <path d="M21 15H3"></path></svg
+      >List</button
+    ><button
+      type="button"
+      role="tab"
+      id="tabs-view-board-tab"
+      aria-controls="tabs-view-board"
+      aria-selected="true"
+      tabindex="0"
+      data-value="board"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-(--radius) px-3 py-2 text-sm/5 font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-tk-float [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+        <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+        <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+        <rect width="7" height="7" x="3" y="14" rx="1"></rect></svg
+      >Board</button
+    ><button
+      type="button"
+      role="tab"
+      id="tabs-view-calendar-tab"
+      aria-controls="tabs-view-calendar"
+      aria-selected="false"
+      tabindex="-1"
+      data-value="calendar"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-(--radius) px-3 py-2 text-sm/5 font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-tk-float [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M8 2v3"></path>
+        <path d="M16 2v3"></path>
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <path d="M3 9h18"></path>
+        <path d="M8 13h.01"></path>
+        <path d="M12 13h.01"></path>
+        <path d="M16 13h.01"></path>
+        <path d="M8 17h.01"></path>
+        <path d="M12 17h.01"></path>
+        <path d="M16 17h.01"></path></svg
+      >Calendar</button
+    ><button
+      type="button"
+      role="tab"
+      id="tabs-view-archive-tab"
+      aria-controls="tabs-view-archive"
+      aria-selected="false"
+      tabindex="-1"
+      data-value="archive"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-(--radius) px-3 py-2 text-sm/5 font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-tk-float [&_svg]:size-4 [&_svg]:shrink-0"
+      disabled=""
+    >
+      Archive
+    </button>
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-view-list"
+    aria-labelledby="tabs-view-list-tab"
+    hidden=""
+    tabindex="0"
+    class="rounded-sm outline-offset-4 outline-ring focus-visible:outline-2 text-sm/5 text-muted-foreground"
+  >
+    Every task in one list, newest first.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-view-board"
+    aria-labelledby="tabs-view-board-tab"
+    tabindex="0"
+    class="rounded-sm outline-offset-4 outline-ring focus-visible:outline-2 text-sm/5 text-muted-foreground"
+  >
+    Tasks in columns: to do, doing, done.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-view-calendar"
+    aria-labelledby="tabs-view-calendar-tab"
+    hidden=""
+    tabindex="0"
+    class="rounded-sm outline-offset-4 outline-ring focus-visible:outline-2 text-sm/5 text-muted-foreground"
+  >
+    Tasks on the days they are due.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-view-archive"
+    aria-labelledby="tabs-view-archive-tab"
+    hidden=""
+    tabindex="0"
+    class="rounded-sm outline-offset-4 outline-ring focus-visible:outline-2 text-sm/5 text-muted-foreground"
+  >
+    What is finished.
+  </div>
+</div>
+<script>
+  (function () {
+    var parts = {
+      tabs: function tabs(root) {
+        const off = new AbortController();
+        const own = () =>
+          Array.from(root.querySelectorAll('[role="tab"]')).filter((tab) => tab.closest('[data-tk="tabs"]') === root);
+        const choose = (tab, focus) => {
+          for (const other of own()) {
+            const on = other === tab;
+            other.setAttribute("aria-selected", String(on));
+            other.tabIndex = on ? 0 : -1;
+            const panel = document.getElementById(other.getAttribute("aria-controls") ?? "");
+            if (panel) panel.hidden = !on;
+          }
+          if (focus) tab.focus();
+          root.dispatchEvent(
+            new CustomEvent("tabs:change", {
+              bubbles: true,
+              detail: tab.getAttribute("data-value"),
+            }),
+          );
+        };
+        root.addEventListener(
+          "click",
+          (event) => {
+            const tab = event.target.closest('[role="tab"]');
+            if (tab && own().includes(tab) && tab.getAttribute("aria-selected") !== "true") choose(tab, false);
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "keydown",
+          (event) => {
+            const all = own().filter((tab) => !tab.hasAttribute("disabled"));
+            const at = all.indexOf(event.target.closest('[role="tab"]'));
+            if (at < 0) return;
+            const to =
+              event.key === "ArrowRight"
+                ? all[(at + 1) % all.length]
+                : event.key === "ArrowLeft"
+                  ? all[(at - 1 + all.length) % all.length]
+                  : event.key === "Home"
+                    ? all[0]
+                    : event.key === "End"
+                      ? all[all.length - 1]
+                      : null;
+            if (!to) return;
+            event.preventDefault();
+            choose(to, true);
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

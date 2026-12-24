@@ -1,0 +1,99 @@
+<div class="flex flex-wrap items-center justify-center gap-5">
+  <span data-tk="tooltip" class="group/tip relative inline-flex"
+    ><button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 size-10 p-0 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+      aria-label="Copy"
+      aria-describedby="tooltip-copy"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+      </svg></button
+    ><span
+      role="tooltip"
+      id="tooltip-copy"
+      class="pointer-events-none absolute left-1/2 z-50 flex w-max max-w-54 -translate-x-1/2 items-center gap-2 rounded-[calc(var(--radius)*0.8)] bg-foreground px-2.5 py-1.5 text-left text-xs/4 font-medium text-background shadow-[0_8px_18px_-10px_rgb(0_0_0/0.45)] bottom-full mb-2 invisible opacity-0 transition-opacity delay-150 duration-100 group-hover/tip:visible group-hover/tip:opacity-100 group-has-focus-visible/tip:visible group-has-focus-visible/tip:opacity-100 group-data-dismissed/tip:invisible! group-data-dismissed/tip:opacity-0! motion-reduce:transition-none"
+      >Copy</span
+    ></span
+  ><span data-tk="tooltip" class="group/tip relative inline-flex"
+    ><button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 size-10 p-0 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+      aria-label="Search"
+      aria-describedby="tooltip-search"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m21 21-4.34-4.34"></path>
+        <circle cx="11" cy="11" r="8"></circle>
+      </svg></button
+    ><span
+      role="tooltip"
+      id="tooltip-search"
+      class="pointer-events-none absolute left-1/2 z-50 flex w-max max-w-54 -translate-x-1/2 items-center gap-2 rounded-[calc(var(--radius)*0.8)] bg-foreground px-2.5 py-1.5 text-left text-xs/4 font-medium text-background shadow-[0_8px_18px_-10px_rgb(0_0_0/0.45)] bottom-full mb-2 invisible opacity-0 transition-opacity delay-150 duration-100 group-hover/tip:visible group-hover/tip:opacity-100 group-has-focus-visible/tip:visible group-has-focus-visible/tip:opacity-100 group-data-dismissed/tip:invisible! group-data-dismissed/tip:opacity-0! motion-reduce:transition-none"
+      >Search<span class="text-background/70 tabular-nums">⌘K</span></span
+    ></span
+  ><span data-tk="tooltip" class="group/tip relative inline-flex"
+    ><button
+      type="button"
+      class="inline-flex items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12 pointer-events-auto cursor-not-allowed"
+      aria-disabled="true"
+      aria-describedby="tooltip-plan"
+    >
+      Change plan</button
+    ><span
+      role="tooltip"
+      id="tooltip-plan"
+      class="pointer-events-none absolute left-1/2 z-50 flex w-max max-w-54 -translate-x-1/2 items-center gap-2 rounded-[calc(var(--radius)*0.8)] bg-foreground px-2.5 py-1.5 text-left text-xs/4 font-medium text-background shadow-[0_8px_18px_-10px_rgb(0_0_0/0.45)] bottom-full mb-2 invisible opacity-0 transition-opacity delay-150 duration-100 group-hover/tip:visible group-hover/tip:opacity-100 group-has-focus-visible/tip:visible group-has-focus-visible/tip:opacity-100 group-data-dismissed/tip:invisible! group-data-dismissed/tip:opacity-0! motion-reduce:transition-none"
+      >Only an owner can change the plan</span
+    ></span
+  >
+</div>
+<script>
+  (function () {
+    var parts = {
+      tooltip: function tooltip(root) {
+        const off = new AbortController();
+        document.addEventListener(
+          "keydown",
+          (event) => {
+            if (event.key === "Escape" && root.matches(":hover, :focus-within"))
+              root.setAttribute("data-dismissed", "");
+          },
+          { signal: off.signal },
+        );
+        for (const type of ["pointerleave", "focusout"])
+          root.addEventListener(type, () => root.removeAttribute("data-dismissed"), { signal: off.signal });
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

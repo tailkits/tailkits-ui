@@ -412,6 +412,7 @@
     --border: #1b1a1722;
     --input: #1b1a1726;
     --ring: #1b1a17;
+    --destructive: #b3401f; /* an error's text and line, a button that deletes (the elements) */
     --radius: 10px;
     --chart-1: #f0cd7a;
     --chart-2: #9fd6dc;
@@ -433,6 +434,7 @@
     --tk-av-1: #e9e5d8; /* the fills of initials avatars */
     --tk-av-2: #dcdfce;
     --tk-av-3: #e6d7da;
+    --tk-good: #2c6a46; /* a success mark, a figure that rose (the elements) */
 }
 
 .dark {
@@ -453,6 +455,7 @@
     --border: #ffffff24;
     --input: #ffffff3d;
     --ring: #f0f0f0;
+    --destructive: #f0a58c;
 
     --tk-faint: #9a9a9a;
     --tk-nav-ink: #dadada;
@@ -467,6 +470,7 @@
     --tk-av-1: #3b312a;
     --tk-av-2: #343729;
     --tk-av-3: #3c2e33;
+    --tk-good: #9ad4ae;
 }
 
 /* Utilities: font-heading, font-sans, text-tk-faint, bg-tk-ph-bg, shadow-tk-float, ... */
@@ -483,6 +487,7 @@
     --color-tk-av-1: var(--tk-av-1);
     --color-tk-av-2: var(--tk-av-2);
     --color-tk-av-3: var(--tk-av-3);
+    --color-tk-good: var(--tk-good);
     --shadow-tk-ph: var(--tk-ph-shadow);
     --shadow-tk-deep: var(--tk-deep-shadow);
     --shadow-tk-float: var(--tk-float-shadow);

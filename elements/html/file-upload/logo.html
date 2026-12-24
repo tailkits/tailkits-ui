@@ -1,0 +1,176 @@
+<div data-tk="file-upload" data-max-size="1048576" class="grid min-w-0 gap-3 w-full max-w-sm">
+  <label
+    for="upload-logo"
+    data-dropzone=""
+    class="grid cursor-pointer justify-items-center gap-2.5 rounded-[calc(var(--radius)*1.6)] border border-dashed border-tk-ph-line bg-tk-ph-bg px-4 py-6 text-center outline-offset-2 outline-ring transition-colors has-focus-visible:outline-2 data-over:border-foreground data-over:bg-foreground/7"
+    ><span
+      aria-hidden="true"
+      class="grid size-10 place-items-center rounded-[calc(var(--radius)*1.2)] bg-foreground/7 text-foreground"
+      ><svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-[18px]"
+      >
+        <path d="M12 16V5M8 9l4-4 4 4M5 19h14"></path></svg></span
+    ><span class="text-sm/5 font-medium text-foreground [&_u]:font-semibold [&_u]:underline-offset-[3px]"
+      >Drop your logo here, or <u>browse</u></span
+    ><span class="-mt-1.5 text-sm/5 text-tk-faint">SVG or PNG, up to 1 MB</span
+    ><input id="upload-logo" type="file" class="sr-only" accept=".svg,.png" name="logo"
+  /></label>
+  <ul data-files="" hidden="" class="m-0 grid list-none gap-3 p-0">
+    <li
+      data-file=""
+      data-file-model=""
+      hidden=""
+      class="group/file flex items-center gap-3 rounded-[calc(var(--radius)*1.4)] py-2.5 pr-2 pl-2.5 text-left shadow-[inset_0_0_0_1px_var(--border)] data-error:shadow-[inset_0_0_0_1px_var(--destructive)]"
+    >
+      <span
+        aria-hidden="true"
+        class="grid size-9 shrink-0 place-items-center rounded-(--radius) bg-foreground/7 text-foreground"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4"
+        >
+          <path
+            d="M6.5 3H14l5 5v11.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3v5h5"
+          ></path></svg></span
+      ><span class="grid min-w-0 flex-auto"
+        ><span data-file-name="" class="truncate text-sm/5 font-medium text-foreground"></span
+        ><span
+          data-file-meta=""
+          class="text-xs/4 text-tk-faint group-data-error/file:font-medium group-data-error/file:text-destructive"
+        ></span></span
+      ><svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-[18px] shrink-0 text-tk-good group-data-error/file:hidden"
+      >
+        <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.8 2.8L16 9.5"></path></svg
+      ><button
+        type="button"
+        aria-label="Remove "
+        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] text-muted-foreground outline-offset-1 outline-ring transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </li>
+  </ul>
+</div>
+<script>
+  (function () {
+    var parts = {
+      "file-upload": function fileUpload(root) {
+        const off = new AbortController();
+        const input = root.querySelector('input[type="file"]');
+        const list = root.querySelector("[data-files]");
+        const model = root.querySelector("[data-file-model]");
+        const zone = root.querySelector("[data-dropzone]");
+        if (!input || !list || !model) return () => {};
+        const most = Number(root.getAttribute("data-max-size") || 0);
+        const size = (bytes) =>
+          bytes < 1024 * 1024
+            ? Math.max(1, Math.round(bytes / 1024)) + " KB"
+            : (bytes / 1024 / 1024).toFixed(1) + " MB";
+        let kept = [];
+        const draw = () => {
+          list.querySelectorAll("[data-file]:not([data-file-model])").forEach((row) => row.remove());
+          const sent = new DataTransfer();
+          kept.forEach((file, index) => {
+            const large = most > 0 && file.size > most;
+            if (!large) sent.items.add(file);
+            const row = model.cloneNode(true);
+            row.removeAttribute("data-file-model");
+            row.setAttribute("data-file", String(index));
+            row.toggleAttribute("data-error", large);
+            row.hidden = false;
+            const name = row.querySelector("[data-file-name]");
+            if (name) name.textContent = file.name;
+            const meta = row.querySelector("[data-file-meta]");
+            if (meta) meta.textContent = large ? "Larger than " + size(most) : size(file.size);
+            const cross = row.querySelector("button");
+            if (cross) cross.setAttribute("aria-label", "Remove " + file.name);
+            list.appendChild(row);
+          });
+          list.hidden = kept.length === 0;
+          input.files = sent.files;
+          root.dispatchEvent(
+            new CustomEvent("files:change", {
+              bubbles: true,
+              detail: Array.from(sent.files),
+            }),
+          );
+        };
+        const take = (files) => {
+          const more = Array.from(files || []);
+          if (!more.length) return;
+          kept = input.multiple ? kept.concat(more) : more.slice(0, 1);
+          draw();
+        };
+        input.addEventListener("change", () => take(input.files), { signal: off.signal });
+        list.addEventListener(
+          "click",
+          (event) => {
+            const cross = event.target.closest("button");
+            const row = cross ? cross.closest("[data-file]") : null;
+            if (!row) return;
+            kept.splice(Number(row.getAttribute("data-file")), 1);
+            draw();
+            input.focus();
+          },
+          { signal: off.signal },
+        );
+        if (zone) {
+          zone.addEventListener(
+            "dragover",
+            (event) => {
+              event.preventDefault();
+              zone.setAttribute("data-over", "");
+            },
+            { signal: off.signal },
+          );
+          zone.addEventListener("dragleave", () => zone.removeAttribute("data-over"), { signal: off.signal });
+          zone.addEventListener(
+            "drop",
+            (event) => {
+              event.preventDefault();
+              zone.removeAttribute("data-over");
+              take(event.dataTransfer ? event.dataTransfer.files : null);
+            },
+            { signal: off.signal },
+          );
+        }
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

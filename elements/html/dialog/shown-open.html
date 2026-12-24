@@ -1,0 +1,174 @@
+<div
+  class="grid w-full max-w-3xl items-center gap-4 rounded-[calc(var(--radius)*1.4)] bg-black/70 p-6 md:grid-cols-[1.1fr_1fr]"
+>
+  <dialog
+    id="dialog-open-invite"
+    data-tk="dialog"
+    aria-labelledby="dialog-open-invite-title"
+    class="m-auto max-h-[calc(100dvh-2rem)] max-w-110 overflow-y-auto rounded-[calc(var(--radius)*2)] bg-card p-0 text-left text-card-foreground shadow-tk-deep backdrop:bg-black/70 dark:shadow-[0_0_0_1px_var(--border),var(--tk-deep-shadow)] static w-full"
+    open=""
+    inert=""
+  >
+    <div class="relative grid gap-5 p-6">
+      <div class="grid gap-1.5 pr-7">
+        <h2
+          id="dialog-open-invite-title"
+          class="font-heading text-2xl/[1.2] font-normal tracking-[-0.015em] text-foreground"
+        >
+          Invite a teammate
+        </h2>
+        <p class="text-sm/5 text-muted-foreground">They get an email with a link that works for seven days.</p>
+      </div>
+      <div class="grid gap-3.5">
+        <div class="grid min-w-0 gap-1.5">
+          <label class="text-sm/5 font-medium text-foreground" for="dialog-open-email">Email</label
+          ><input
+            type="email"
+            class="block w-full min-w-0 appearance-none rounded-(--radius) bg-card px-3 py-2.5 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none placeholder:text-tk-faint placeholder:opacity-100 focus-visible:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+            id="dialog-open-email"
+            placeholder="name@company.com"
+          />
+        </div>
+        <div class="grid min-w-0 gap-1.5">
+          <label class="text-sm/5 font-medium text-foreground" for="dialog-open-role">Role</label
+          ><span class="relative block min-w-0"
+            ><select
+              class="block w-full min-w-0 cursor-pointer appearance-none rounded-(--radius) bg-card py-2.5 pr-9 pl-3 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+              id="dialog-open-role"
+            >
+              <option>Member</option>
+              <option>Admin</option></select
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="pointer-events-none absolute top-3 right-3 size-4 text-tk-faint"
+            >
+              <path d="m6 9 6 6 6-6"></path></svg
+          ></span>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2">
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+        >
+          Cancel</button
+        ><button
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90"
+        >
+          Send invite
+        </button>
+      </div>
+      <button
+        type="button"
+        data-closes=""
+        aria-label="Close"
+        class="absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] text-muted-foreground outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </dialog>
+  <dialog
+    id="dialog-open-delete"
+    data-tk="dialog"
+    aria-labelledby="dialog-open-delete-title"
+    class="m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[calc(var(--radius)*2)] bg-card p-0 text-left text-card-foreground shadow-tk-deep backdrop:bg-black/70 dark:shadow-[0_0_0_1px_var(--border),var(--tk-deep-shadow)] static w-full max-w-100"
+    open=""
+    inert=""
+  >
+    <div class="relative grid gap-5 p-6">
+      <div class="grid gap-1.5 pr-7">
+        <h2
+          id="dialog-open-delete-title"
+          class="font-heading text-2xl/[1.2] font-normal tracking-[-0.015em] text-foreground"
+        >
+          Delete this token?
+        </h2>
+        <p class="text-sm/5 text-muted-foreground">Projects that use it stop working at once. This cannot be undone.</p>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2">
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+        >
+          Keep it</button
+        ><button
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-destructive text-primary-foreground hover:bg-destructive/90"
+        >
+          Delete token
+        </button>
+      </div>
+      <button
+        type="button"
+        data-closes=""
+        aria-label="Close"
+        class="absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] text-muted-foreground outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </dialog>
+</div>
+<script>
+  (function () {
+    var parts = {
+      dialog: function dialog(root) {
+        const off = new AbortController();
+        document.addEventListener(
+          "click",
+          (event) => {
+            const opener = event.target.closest("[data-opens]");
+            if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) root.showModal();
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "click",
+          (event) => {
+            const target = event.target;
+            const closer = target.closest("[data-closes]");
+            // the dialog itself has no padding, so a click that lands on it is a click on the ground around the panel
+            if (closer ? root.contains(closer) : target === root)
+              root.close(closer ? closer.getAttribute("data-closes") || "" : "");
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

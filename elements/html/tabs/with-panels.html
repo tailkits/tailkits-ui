@@ -1,0 +1,135 @@
+<div id="tabs-code" data-tk="tabs" class="grid min-w-0 gap-4 w-full max-w-md">
+  <div
+    role="tablist"
+    class="inline-flex max-w-full gap-1 justify-self-start overflow-x-auto bg-foreground/7 shadow-[inset_0_0_0_1px_var(--border)] rounded-[calc(var(--radius)*1.4)] p-1"
+    aria-label="What to show"
+  >
+    <button
+      type="button"
+      role="tab"
+      id="tabs-code-preview-tab"
+      aria-controls="tabs-code-preview"
+      aria-selected="true"
+      tabindex="0"
+      data-value="preview"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-(--radius) px-3 py-2 text-sm/5 font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-tk-float [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      Preview</button
+    ><button
+      type="button"
+      role="tab"
+      id="tabs-code-html-tab"
+      aria-controls="tabs-code-html"
+      aria-selected="false"
+      tabindex="-1"
+      data-value="html"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-(--radius) px-3 py-2 text-sm/5 font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-tk-float [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      HTML</button
+    ><button
+      type="button"
+      role="tab"
+      id="tabs-code-react-tab"
+      aria-controls="tabs-code-react"
+      aria-selected="false"
+      tabindex="-1"
+      data-value="react"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-(--radius) px-3 py-2 text-sm/5 font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 outline-ring transition-colors hover:text-foreground focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-tk-float [&_svg]:size-4 [&_svg]:shrink-0"
+    >
+      React
+    </button>
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-code-preview"
+    aria-labelledby="tabs-code-preview-tab"
+    tabindex="0"
+    class="rounded-sm outline-offset-4 outline-ring focus-visible:outline-2 text-sm/5 text-muted-foreground"
+  >
+    The part as a visitor sees it, in light and in dark.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-code-html"
+    aria-labelledby="tabs-code-html-tab"
+    hidden=""
+    tabindex="0"
+    class="rounded-sm outline-offset-4 outline-ring focus-visible:outline-2 text-sm/5 text-muted-foreground"
+  >
+    Plain HTML with Tailwind classes, ready to paste.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-code-react"
+    aria-labelledby="tabs-code-react-tab"
+    hidden=""
+    tabindex="0"
+    class="rounded-sm outline-offset-4 outline-ring focus-visible:outline-2 text-sm/5 text-muted-foreground"
+  >
+    The same part as a file in your project.
+  </div>
+</div>
+<script>
+  (function () {
+    var parts = {
+      tabs: function tabs(root) {
+        const off = new AbortController();
+        const own = () =>
+          Array.from(root.querySelectorAll('[role="tab"]')).filter((tab) => tab.closest('[data-tk="tabs"]') === root);
+        const choose = (tab, focus) => {
+          for (const other of own()) {
+            const on = other === tab;
+            other.setAttribute("aria-selected", String(on));
+            other.tabIndex = on ? 0 : -1;
+            const panel = document.getElementById(other.getAttribute("aria-controls") ?? "");
+            if (panel) panel.hidden = !on;
+          }
+          if (focus) tab.focus();
+          root.dispatchEvent(
+            new CustomEvent("tabs:change", {
+              bubbles: true,
+              detail: tab.getAttribute("data-value"),
+            }),
+          );
+        };
+        root.addEventListener(
+          "click",
+          (event) => {
+            const tab = event.target.closest('[role="tab"]');
+            if (tab && own().includes(tab) && tab.getAttribute("aria-selected") !== "true") choose(tab, false);
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "keydown",
+          (event) => {
+            const all = own().filter((tab) => !tab.hasAttribute("disabled"));
+            const at = all.indexOf(event.target.closest('[role="tab"]'));
+            if (at < 0) return;
+            const to =
+              event.key === "ArrowRight"
+                ? all[(at + 1) % all.length]
+                : event.key === "ArrowLeft"
+                  ? all[(at - 1 + all.length) % all.length]
+                  : event.key === "Home"
+                    ? all[0]
+                    : event.key === "End"
+                      ? all[all.length - 1]
+                      : null;
+            if (!to) return;
+            event.preventDefault();
+            choose(to, true);
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,341 @@
+<div class="grid w-full max-w-xs gap-1.5">
+  <label class="text-sm/5 font-medium text-foreground" for="combobox-framework">Framework</label>
+  <div data-tk="combobox" class="relative min-w-0">
+    <div
+      class="flex min-w-0 cursor-text items-center rounded-(--radius) bg-card text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] has-[input:disabled]:bg-foreground/7 has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--foreground)] has-aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)] gap-2 px-3 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-tk-faint"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m21 21-4.34-4.34"></path>
+        <circle cx="11" cy="11" r="8"></circle></svg
+      ><input
+        id="combobox-framework"
+        type="text"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="combobox-framework-list"
+        aria-autocomplete="list"
+        autocomplete="off"
+        class="min-w-0 flex-auto appearance-none bg-transparent text-sm/5 font-medium text-foreground outline-none placeholder:text-tk-faint placeholder:opacity-100 disabled:cursor-not-allowed disabled:text-tk-faint py-2.5"
+        placeholder="Search a framework"
+        value="React"
+      /><svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m8 9 4-4 4 4M8 15l4 4 4-4"></path>
+      </svg>
+    </div>
+    <div
+      data-tray=""
+      hidden=""
+      class="absolute inset-x-0 top-full z-20 mt-2 rounded-[calc(var(--radius)*1.4)] bg-card p-1 shadow-tk-float"
+    >
+      <ul
+        id="combobox-framework-list"
+        role="listbox"
+        aria-label="Frameworks"
+        class="m-0 max-h-60 list-none overflow-y-auto p-0"
+      >
+        <li
+          id="combobox-framework-option-0"
+          role="option"
+          data-value="astro"
+          aria-selected="false"
+          class="group/option flex cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-sm/5 font-medium text-tk-nav-ink hover:bg-foreground/7 hover:text-foreground aria-selected:text-foreground data-active:bg-foreground/7 data-active:text-foreground"
+        >
+          Astro<svg
+            aria-hidden="true"
+            viewBox="-1 -1 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto hidden size-4 shrink-0 group-aria-selected/option:block"
+          >
+            <path d="M3.5 8.5l3 3 6-7"></path>
+          </svg>
+        </li>
+        <li
+          id="combobox-framework-option-1"
+          role="option"
+          data-value="next"
+          aria-selected="false"
+          class="group/option flex cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-sm/5 font-medium text-tk-nav-ink hover:bg-foreground/7 hover:text-foreground aria-selected:text-foreground data-active:bg-foreground/7 data-active:text-foreground"
+        >
+          Next.js<svg
+            aria-hidden="true"
+            viewBox="-1 -1 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto hidden size-4 shrink-0 group-aria-selected/option:block"
+          >
+            <path d="M3.5 8.5l3 3 6-7"></path>
+          </svg>
+        </li>
+        <li
+          id="combobox-framework-option-2"
+          role="option"
+          data-value="nuxt"
+          aria-selected="false"
+          class="group/option flex cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-sm/5 font-medium text-tk-nav-ink hover:bg-foreground/7 hover:text-foreground aria-selected:text-foreground data-active:bg-foreground/7 data-active:text-foreground"
+        >
+          Nuxt<svg
+            aria-hidden="true"
+            viewBox="-1 -1 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto hidden size-4 shrink-0 group-aria-selected/option:block"
+          >
+            <path d="M3.5 8.5l3 3 6-7"></path>
+          </svg>
+        </li>
+        <li
+          id="combobox-framework-option-3"
+          role="option"
+          data-value="preact"
+          aria-selected="false"
+          class="group/option flex cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-sm/5 font-medium text-tk-nav-ink hover:bg-foreground/7 hover:text-foreground aria-selected:text-foreground data-active:bg-foreground/7 data-active:text-foreground"
+        >
+          Preact<svg
+            aria-hidden="true"
+            viewBox="-1 -1 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto hidden size-4 shrink-0 group-aria-selected/option:block"
+          >
+            <path d="M3.5 8.5l3 3 6-7"></path>
+          </svg>
+        </li>
+        <li
+          id="combobox-framework-option-4"
+          role="option"
+          data-value="react"
+          aria-selected="true"
+          class="group/option flex cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-sm/5 font-medium text-tk-nav-ink hover:bg-foreground/7 hover:text-foreground aria-selected:text-foreground data-active:bg-foreground/7 data-active:text-foreground"
+        >
+          React<svg
+            aria-hidden="true"
+            viewBox="-1 -1 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto hidden size-4 shrink-0 group-aria-selected/option:block"
+          >
+            <path d="M3.5 8.5l3 3 6-7"></path>
+          </svg>
+        </li>
+        <li
+          id="combobox-framework-option-5"
+          role="option"
+          data-value="remix"
+          aria-selected="false"
+          class="group/option flex cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-sm/5 font-medium text-tk-nav-ink hover:bg-foreground/7 hover:text-foreground aria-selected:text-foreground data-active:bg-foreground/7 data-active:text-foreground"
+        >
+          Remix<svg
+            aria-hidden="true"
+            viewBox="-1 -1 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto hidden size-4 shrink-0 group-aria-selected/option:block"
+          >
+            <path d="M3.5 8.5l3 3 6-7"></path>
+          </svg>
+        </li>
+        <li
+          id="combobox-framework-option-6"
+          role="option"
+          data-value="svelte"
+          aria-selected="false"
+          class="group/option flex cursor-pointer items-center gap-2.5 rounded-(--radius) px-3 py-2 text-sm/5 font-medium text-tk-nav-ink hover:bg-foreground/7 hover:text-foreground aria-selected:text-foreground data-active:bg-foreground/7 data-active:text-foreground"
+        >
+          SvelteKit<svg
+            aria-hidden="true"
+            viewBox="-1 -1 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto hidden size-4 shrink-0 group-aria-selected/option:block"
+          >
+            <path d="M3.5 8.5l3 3 6-7"></path>
+          </svg>
+        </li>
+      </ul>
+      <p data-empty="" hidden="" class="px-3 py-2 text-sm/5 text-tk-faint">Nothing matches</p>
+    </div>
+    <input type="hidden" name="framework" value="react" />
+  </div>
+</div>
+<script>
+  (function () {
+    var parts = {
+      combobox: function combobox(root) {
+        const off = new AbortController();
+        const input = root.querySelector('input[role="combobox"]');
+        const tray = root.querySelector("[data-tray]");
+        if (!input || !tray) return () => {};
+        const field = root.querySelector('input[type="hidden"]');
+        const none = root.querySelector("[data-empty]");
+        const options = () => Array.from(tray.querySelectorAll('[role="option"]'));
+        const shown = () => options().filter((option) => !option.hidden);
+        const words = (option) => (option.textContent || "").trim();
+        const chosen = () => options().find((option) => option.getAttribute("aria-selected") === "true") || null;
+        let active = null;
+        const point = (option) => {
+          if (active) active.removeAttribute("data-active");
+          active = option;
+          if (!option) {
+            input.removeAttribute("aria-activedescendant");
+            return;
+          }
+          option.setAttribute("data-active", "");
+          input.setAttribute("aria-activedescendant", option.id);
+          option.scrollIntoView({ block: "nearest" });
+        };
+        const narrow = (typed) => {
+          const text = typed.trim().toLowerCase();
+          for (const option of options()) option.hidden = text !== "" && !words(option).toLowerCase().includes(text);
+          if (none) none.hidden = shown().length > 0;
+        };
+        const isOpen = () => !tray.hidden;
+        const open = () => {
+          tray.hidden = false;
+          input.setAttribute("aria-expanded", "true");
+        };
+        const close = () => {
+          tray.hidden = true;
+          input.setAttribute("aria-expanded", "false");
+          point(null);
+        };
+        const choose = (option) => {
+          for (const other of options()) other.setAttribute("aria-selected", String(other === option));
+          const value = option ? option.getAttribute("data-value") || words(option) : "";
+          input.value = option ? words(option) : "";
+          if (field) field.value = value;
+          close();
+          root.dispatchEvent(
+            new CustomEvent("combobox:change", {
+              bubbles: true,
+              detail: value,
+            }),
+          );
+        };
+        input.addEventListener(
+          "input",
+          () => {
+            narrow(input.value);
+            open();
+            point(shown()[0] || null);
+          },
+          { signal: off.signal },
+        );
+        input.addEventListener(
+          "keydown",
+          (event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              if (!isOpen()) {
+                narrow("");
+                open();
+                point(chosen() || shown()[0] || null);
+                return;
+              }
+              const all = shown();
+              const at = active ? all.indexOf(active) : -1;
+              point(all[(at + (event.key === "ArrowDown" ? 1 : all.length - 1)) % all.length] || null);
+            } else if (event.key === "Enter" && isOpen() && active) {
+              event.preventDefault();
+              choose(active);
+            } else if (event.key === "Escape" && isOpen()) {
+              event.preventDefault();
+              close();
+              const now = chosen();
+              input.value = now ? words(now) : "";
+            }
+          },
+          { signal: off.signal },
+        );
+        // leaving the field: nothing typed takes the choice away, anything else puts the chosen words back
+        input.addEventListener(
+          "blur",
+          () => {
+            if (input.value.trim() === "" && chosen()) choose(null);
+            else {
+              const now = chosen();
+              input.value = now ? words(now) : "";
+              close();
+            }
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "mousedown",
+          (event) => {
+            const target = event.target;
+            if (target === input) {
+              if (!isOpen()) {
+                narrow("");
+                open();
+                point(chosen());
+              }
+              return;
+            }
+            // a press anywhere else in the part keeps the cursor in the field
+            event.preventDefault();
+            input.focus();
+            const option = target.closest('[role="option"]');
+            if (option) choose(option);
+            else if (!tray.contains(target)) {
+              if (isOpen()) close();
+              else {
+                narrow("");
+                open();
+                point(chosen());
+              }
+            }
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,71 @@
+<div class="grid w-full max-w-sm gap-2">
+  <div class="flex justify-between gap-3 text-sm/5 font-medium">
+    <label for="slider-corners" class="text-foreground">Corners</label
+    ><output id="slider-corners-value" for="slider-corners" class="text-muted-foreground tabular-nums">10px</output>
+  </div>
+  <div
+    data-tk="slider"
+    data-output="slider-corners-value"
+    data-format="{0}px"
+    class="relative h-5 has-disabled:opacity-45"
+    style="--to: 0.4166666666666667"
+  >
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-[7px] h-1.5 rounded-full bg-foreground/16"
+    ></span
+    ><span
+      aria-hidden="true"
+      class="pointer-events-none absolute top-[7px] h-1.5 rounded-full bg-foreground left-0 w-[calc(10px_+_var(--to)_*_(100%_-_20px))]"
+    ></span
+    ><input
+      type="range"
+      min="0"
+      max="24"
+      class="absolute inset-0 m-0 size-full cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-not-allowed [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-[0_0_0_1.5px_var(--foreground),0_2px_6px_rgb(0_0_0/0.32)] [&::-moz-range-track]:h-5 [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_0_0_1.5px_var(--foreground),0_2px_6px_rgb(0_0_0/0.32)] [&:focus-visible::-moz-range-thumb]:outline-2 [&:focus-visible::-moz-range-thumb]:outline-offset-2 [&:focus-visible::-moz-range-thumb]:outline-ring [&:focus-visible::-webkit-slider-thumb]:outline-2 [&:focus-visible::-webkit-slider-thumb]:outline-offset-2 [&:focus-visible::-webkit-slider-thumb]:outline-ring"
+      id="slider-corners"
+      value="10"
+    />
+  </div>
+</div>
+<script>
+  (function () {
+    var parts = {
+      slider: function slider(root) {
+        const off = new AbortController();
+        const inputs = Array.from(root.querySelectorAll('input[type="range"]'));
+        if (!inputs.length) return () => {};
+        const share = (input) => {
+          const min = Number(input.min || 0);
+          const max = Number(input.max || 100);
+          return max > min ? (Number(input.value) - min) / (max - min) : 0;
+        };
+        const draw = (moved) => {
+          const last = inputs[inputs.length - 1];
+          if (inputs.length > 1) {
+            if (Number(inputs[0].value) > Number(last.value)) {
+              if (moved === last) last.value = inputs[0].value;
+              else inputs[0].value = last.value;
+            }
+            root.style.setProperty("--from", String(share(inputs[0])));
+          }
+          root.style.setProperty("--to", String(share(last)));
+          const output = document.getElementById(root.getAttribute("data-output") ?? "");
+          if (output) {
+            const format = root.getAttribute("data-format") || (inputs.length > 1 ? "{0} to {1}" : "{0}");
+            output.textContent = format.replace("{0}", inputs[0].value).replace("{1}", last.value);
+          }
+        };
+        root.addEventListener("input", (event) => draw(event.target), { signal: off.signal });
+        draw();
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

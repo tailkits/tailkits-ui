@@ -1,0 +1,76 @@
+<div class="grid w-full max-w-sm gap-1.5">
+  <p class="text-sm/5 font-medium text-foreground">Install</p>
+  <div
+    data-tk="input-group"
+    class="flex min-w-0 items-center gap-2 rounded-(--radius) bg-card px-3 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] has-[input:disabled]:bg-foreground/7 has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--foreground)] has-aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)] py-1.5"
+  >
+    <code data-copy-text="" class="min-w-0 flex-auto truncate font-mono text-sm/5 font-medium"
+      >npx shadcn add @tailkits/dialog</code
+    ><button
+      type="button"
+      data-copy=""
+      class="-mr-1.5 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius)*0.7)] py-1 text-sm/5 font-medium outline-offset-1 outline-ring transition-colors focus-visible:outline-2 [&_svg]:size-3.5 [&_svg]:shrink-0 bg-foreground/7 px-2.5 text-foreground hover:bg-foreground/11"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+        <path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"></path></svg
+      ><span data-copy-label="" aria-live="polite">Copy</span>
+    </button>
+  </div>
+</div>
+<script>
+  (function () {
+    var parts = {
+      "input-group": function inputGroup(root) {
+        const off = new AbortController();
+        root.addEventListener(
+          "click",
+          (event) => {
+            const button = event.target.closest("button");
+            if (!button || !root.contains(button)) return;
+            const input = root.querySelector("input");
+            if (button.hasAttribute("data-reveal") && input) {
+              // "Show|Hide": what the button says while the password is hidden, and while it shows
+              const words = (button.getAttribute("data-reveal") || "Show|Hide").split("|");
+              const show = input.type === "password";
+              input.type = show ? "text" : "password";
+              button.setAttribute("aria-pressed", String(show));
+              button.textContent = words[show ? 1 : 0];
+            }
+            if (button.hasAttribute("data-copy") && navigator.clipboard) {
+              const marked = root.querySelector("[data-copy-text]");
+              const text =
+                button.getAttribute("data-copy") || (marked ? marked.textContent || "" : input ? input.value : "");
+              const label = button.querySelector("[data-copy-label]");
+              navigator.clipboard.writeText(text.trim()).then(() => {
+                if (!label) return;
+                const before = label.getAttribute("data-copy-label") || label.textContent || "";
+                label.setAttribute("data-copy-label", before);
+                label.textContent = "Copied";
+                window.setTimeout(() => {
+                  label.textContent = before;
+                }, 1600);
+              });
+            }
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,98 @@
+<button
+  type="button"
+  class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+  data-opens="drawer-menu"
+>
+  Open on the left
+</button>
+<dialog
+  id="drawer-menu"
+  data-tk="drawer"
+  aria-labelledby="drawer-menu-title"
+  class="my-2 h-[calc(100dvh-1rem)] max-h-none w-[calc(100%-1rem)] overflow-hidden rounded-[calc(var(--radius)*2)] bg-card p-0 text-left text-card-foreground shadow-tk-deep backdrop:bg-black/70 dark:shadow-[0_0_0_1px_var(--border),var(--tk-deep-shadow)] mr-auto ml-2 max-w-70"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-3 pt-4 pr-3 pb-3 pl-5">
+      <h2 id="drawer-menu-title" class="font-heading text-2xl/[1.2] font-normal tracking-[-0.015em] text-foreground">
+        Menu
+      </h2>
+      <button
+        type="button"
+        data-closes=""
+        aria-label="Close"
+        class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] text-muted-foreground outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="grid flex-auto content-start overflow-y-auto pt-1 pb-5 gap-0.5 px-3">
+      <a
+        href="#"
+        class="rounded-(--radius) px-3 py-2.5 text-sm/5 font-medium text-foreground no-underline hover:bg-foreground/7"
+        >Sections</a
+      ><a
+        href="#"
+        class="rounded-(--radius) px-3 py-2.5 text-sm/5 font-medium text-tk-nav-ink no-underline hover:bg-foreground/7 hover:text-foreground"
+        >Templates</a
+      ><a
+        href="#"
+        class="rounded-(--radius) px-3 py-2.5 text-sm/5 font-medium text-tk-nav-ink no-underline hover:bg-foreground/7 hover:text-foreground"
+        >Pricing</a
+      >
+    </div>
+    <div class="flex gap-2 border-t border-border px-5 pt-3 pb-5">
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 flex-auto"
+        data-closes=""
+      >
+        Get started
+      </button>
+    </div>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var parts = {
+      drawer: function drawer(root) {
+        const off = new AbortController();
+        document.addEventListener(
+          "click",
+          (event) => {
+            const opener = event.target.closest("[data-opens]");
+            if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) root.showModal();
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "click",
+          (event) => {
+            const target = event.target;
+            const closer = target.closest("[data-closes]");
+            // the drawer itself has no padding, so a click that lands on it is a click on the ground beside the panel
+            if (closer ? root.contains(closer) : target === root)
+              root.close(closer ? closer.getAttribute("data-closes") || "" : "");
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

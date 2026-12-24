@@ -1,0 +1,243 @@
+<button
+  type="button"
+  class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+  data-opens="drawer-filters"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M10 5H3"></path>
+    <path d="M12 19H3"></path>
+    <path d="M14 3v4"></path>
+    <path d="M16 17v4"></path>
+    <path d="M21 12h-9"></path>
+    <path d="M21 19h-5"></path>
+    <path d="M21 5h-7"></path>
+    <path d="M8 10v4"></path>
+    <path d="M8 12H3"></path></svg
+  >Filters
+</button>
+<dialog
+  id="drawer-filters"
+  data-tk="drawer"
+  aria-labelledby="drawer-filters-title"
+  class="my-2 h-[calc(100dvh-1rem)] max-h-none w-[calc(100%-1rem)] max-w-85 overflow-hidden rounded-[calc(var(--radius)*2)] bg-card p-0 text-left text-card-foreground shadow-tk-deep backdrop:bg-black/70 dark:shadow-[0_0_0_1px_var(--border),var(--tk-deep-shadow)] mr-2 ml-auto"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-3 pt-4 pr-3 pb-3 pl-5">
+      <h2 id="drawer-filters-title" class="font-heading text-2xl/[1.2] font-normal tracking-[-0.015em] text-foreground">
+        Filters
+      </h2>
+      <button
+        type="button"
+        data-closes=""
+        aria-label="Close"
+        class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] text-muted-foreground outline-offset-2 outline-ring transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="grid flex-auto content-start gap-5 overflow-y-auto px-5 pt-1 pb-5">
+      <fieldset class="grid min-w-0 disabled:opacity-60 gap-2.5">
+        <legend class="p-0 mb-2.5 text-sm/5 font-medium text-muted-foreground">Category</legend>
+        <label
+          class="flex cursor-pointer items-start gap-2.5 text-sm/5 font-medium text-foreground has-disabled:cursor-not-allowed has-disabled:opacity-45"
+          ><span class="relative inline-grid size-[18px] shrink-0 place-items-center"
+            ><input
+              type="checkbox"
+              class="peer col-start-1 row-start-1 size-[18px] cursor-pointer appearance-none rounded-[calc(var(--radius)*0.5)] bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-offset-2 outline-ring checked:bg-primary checked:shadow-none focus-visible:outline-2 disabled:cursor-not-allowed aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+              name="category"
+              checked=""
+              value="templates" /><svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="pointer-events-none col-start-1 row-start-1 size-3 text-primary-foreground opacity-0 peer-checked:opacity-100"
+            >
+              <path
+                d="M3.5 8.5l3 3 6-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path></svg></span
+          >Templates</label
+        ><label
+          class="flex cursor-pointer items-start gap-2.5 text-sm/5 font-medium text-foreground has-disabled:cursor-not-allowed has-disabled:opacity-45"
+          ><span class="relative inline-grid size-[18px] shrink-0 place-items-center"
+            ><input
+              type="checkbox"
+              class="peer col-start-1 row-start-1 size-[18px] cursor-pointer appearance-none rounded-[calc(var(--radius)*0.5)] bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-offset-2 outline-ring checked:bg-primary checked:shadow-none focus-visible:outline-2 disabled:cursor-not-allowed aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+              name="category"
+              checked=""
+              value="components" /><svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="pointer-events-none col-start-1 row-start-1 size-3 text-primary-foreground opacity-0 peer-checked:opacity-100"
+            >
+              <path
+                d="M3.5 8.5l3 3 6-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path></svg></span
+          >Components</label
+        ><label
+          class="flex cursor-pointer items-start gap-2.5 text-sm/5 font-medium text-foreground has-disabled:cursor-not-allowed has-disabled:opacity-45"
+          ><span class="relative inline-grid size-[18px] shrink-0 place-items-center"
+            ><input
+              type="checkbox"
+              class="peer col-start-1 row-start-1 size-[18px] cursor-pointer appearance-none rounded-[calc(var(--radius)*0.5)] bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-offset-2 outline-ring checked:bg-primary checked:shadow-none focus-visible:outline-2 disabled:cursor-not-allowed aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+              name="category"
+              value="boilerplates" /><svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="pointer-events-none col-start-1 row-start-1 size-3 text-primary-foreground opacity-0 peer-checked:opacity-100"
+            >
+              <path
+                d="M3.5 8.5l3 3 6-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path></svg></span
+          >Boilerplates</label
+        >
+      </fieldset>
+      <div class="grid gap-2">
+        <div class="flex justify-between gap-3 text-sm/5 font-medium">
+          <label for="drawer-pages" class="text-foreground">Pages</label
+          ><output id="drawer-pages-value" for="drawer-pages" class="text-muted-foreground tabular-nums"
+            >8 or more</output
+          >
+        </div>
+        <div
+          data-tk="slider"
+          data-output="drawer-pages-value"
+          data-format="{0} or more"
+          class="relative h-5 has-disabled:opacity-45"
+          style="--to: 0.4"
+        >
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-[7px] h-1.5 rounded-full bg-foreground/16"
+          ></span
+          ><span
+            aria-hidden="true"
+            class="pointer-events-none absolute top-[7px] h-1.5 rounded-full bg-foreground left-0 w-[calc(10px_+_var(--to)_*_(100%_-_20px))]"
+          ></span
+          ><input
+            type="range"
+            min="0"
+            max="20"
+            class="absolute inset-0 m-0 size-full cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-not-allowed [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-[0_0_0_1.5px_var(--foreground),0_2px_6px_rgb(0_0_0/0.32)] [&::-moz-range-track]:h-5 [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_0_0_1.5px_var(--foreground),0_2px_6px_rgb(0_0_0/0.32)] [&:focus-visible::-moz-range-thumb]:outline-2 [&:focus-visible::-moz-range-thumb]:outline-offset-2 [&:focus-visible::-moz-range-thumb]:outline-ring [&:focus-visible::-webkit-slider-thumb]:outline-2 [&:focus-visible::-webkit-slider-thumb]:outline-offset-2 [&:focus-visible::-webkit-slider-thumb]:outline-ring"
+            id="drawer-pages"
+            name="pages"
+            value="8"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-2 border-t border-border px-5 pt-3 pb-5">
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+        data-closes="clear"
+      >
+        Clear</button
+      ><button
+        type="button"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 flex-auto"
+        data-closes="show"
+      >
+        Show 42 results
+      </button>
+    </div>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var parts = {
+      drawer: function drawer(root) {
+        const off = new AbortController();
+        document.addEventListener(
+          "click",
+          (event) => {
+            const opener = event.target.closest("[data-opens]");
+            if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) root.showModal();
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "click",
+          (event) => {
+            const target = event.target;
+            const closer = target.closest("[data-closes]");
+            // the drawer itself has no padding, so a click that lands on it is a click on the ground beside the panel
+            if (closer ? root.contains(closer) : target === root)
+              root.close(closer ? closer.getAttribute("data-closes") || "" : "");
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+      slider: function slider(root) {
+        const off = new AbortController();
+        const inputs = Array.from(root.querySelectorAll('input[type="range"]'));
+        if (!inputs.length) return () => {};
+        const share = (input) => {
+          const min = Number(input.min || 0);
+          const max = Number(input.max || 100);
+          return max > min ? (Number(input.value) - min) / (max - min) : 0;
+        };
+        const draw = (moved) => {
+          const last = inputs[inputs.length - 1];
+          if (inputs.length > 1) {
+            if (Number(inputs[0].value) > Number(last.value)) {
+              if (moved === last) last.value = inputs[0].value;
+              else inputs[0].value = last.value;
+            }
+            root.style.setProperty("--from", String(share(inputs[0])));
+          }
+          root.style.setProperty("--to", String(share(last)));
+          const output = document.getElementById(root.getAttribute("data-output") ?? "");
+          if (output) {
+            const format = root.getAttribute("data-format") || (inputs.length > 1 ? "{0} to {1}" : "{0}");
+            output.textContent = format.replace("{0}", inputs[0].value).replace("{1}", last.value);
+          }
+        };
+        root.addEventListener("input", (event) => draw(event.target), { signal: off.signal });
+        draw();
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

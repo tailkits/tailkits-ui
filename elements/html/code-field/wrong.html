@@ -1,0 +1,142 @@
+<div class="grid max-w-full gap-1.5">
+  <div
+    data-tk="code-field"
+    role="group"
+    aria-label="Code"
+    class="flex max-w-full items-center gap-2"
+    aria-describedby="code-wrong-error"
+  >
+    <input
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      autocomplete="one-time-code"
+      aria-label="Digit 1 of 6"
+      aria-invalid="true"
+      class="h-13 w-11 min-w-0 shrink appearance-none rounded-(--radius) bg-background text-center font-heading text-2xl/none text-foreground lining-nums caret-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+      value="4"
+    /><input
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      autocomplete="off"
+      aria-label="Digit 2 of 6"
+      aria-invalid="true"
+      class="h-13 w-11 min-w-0 shrink appearance-none rounded-(--radius) bg-background text-center font-heading text-2xl/none text-foreground lining-nums caret-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+      value="8"
+    /><input
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      autocomplete="off"
+      aria-label="Digit 3 of 6"
+      aria-invalid="true"
+      class="h-13 w-11 min-w-0 shrink appearance-none rounded-(--radius) bg-background text-center font-heading text-2xl/none text-foreground lining-nums caret-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+      value="2"
+    /><span aria-hidden="true" class="h-[1.5px] w-2 shrink-0 bg-foreground/24"></span
+    ><input
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      autocomplete="off"
+      aria-label="Digit 4 of 6"
+      aria-invalid="true"
+      class="h-13 w-11 min-w-0 shrink appearance-none rounded-(--radius) bg-background text-center font-heading text-2xl/none text-foreground lining-nums caret-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+      value="9"
+    /><input
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      autocomplete="off"
+      aria-label="Digit 5 of 6"
+      aria-invalid="true"
+      class="h-13 w-11 min-w-0 shrink appearance-none rounded-(--radius) bg-background text-center font-heading text-2xl/none text-foreground lining-nums caret-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+      value="1"
+    /><input
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      autocomplete="off"
+      aria-label="Digit 6 of 6"
+      aria-invalid="true"
+      class="h-13 w-11 min-w-0 shrink appearance-none rounded-(--radius) bg-background text-center font-heading text-2xl/none text-foreground lining-nums caret-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+      value="7"
+    />
+  </div>
+  <p class="text-sm/5 font-medium text-destructive" id="code-wrong-error">That code has expired. Ask for a new one.</p>
+</div>
+<script>
+  (function () {
+    var parts = {
+      "code-field": function codeField(root) {
+        const off = new AbortController();
+        const boxes = Array.from(root.querySelectorAll('input:not([type="hidden"])'));
+        const whole = root.querySelector('input[type="hidden"]');
+        const sync = () => {
+          const code = boxes.map((box) => box.value).join("");
+          if (whole) whole.value = code;
+          if (code.length === boxes.length)
+            root.dispatchEvent(
+              new CustomEvent("code:complete", {
+                bubbles: true,
+                detail: code,
+              }),
+            );
+        };
+        root.addEventListener(
+          "input",
+          (event) => {
+            let at = boxes.indexOf(event.target);
+            if (at < 0) return;
+            const digits = boxes[at].value.replace(/\D/g, "");
+            boxes[at].value = "";
+            for (const digit of digits) {
+              if (at >= boxes.length) break;
+              boxes[at].value = digit;
+              at++;
+            }
+            if (digits) boxes[Math.min(at, boxes.length - 1)].focus();
+            sync();
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "keydown",
+          (event) => {
+            const at = boxes.indexOf(event.target);
+            if (at < 0) return;
+            const to =
+              event.key === "ArrowLeft" || (event.key === "Backspace" && !boxes[at].value)
+                ? at - 1
+                : event.key === "ArrowRight"
+                  ? at + 1
+                  : -1;
+            if (to < 0 || to >= boxes.length) return;
+            event.preventDefault();
+            if (event.key === "Backspace") {
+              boxes[to].value = "";
+              sync();
+            }
+            boxes[to].focus();
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "focusin",
+          (event) => {
+            const box = event.target;
+            if (boxes.includes(box)) box.select();
+          },
+          { signal: off.signal },
+        );
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,73 @@
+<div class="flex flex-wrap items-center justify-center gap-5">
+  <span data-tk="tooltip" class="group/tip relative inline-flex"
+    ><button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90"
+      aria-describedby="tooltip-publish"
+    >
+      Publish</button
+    ><span
+      role="tooltip"
+      id="tooltip-publish"
+      class="pointer-events-none absolute left-1/2 z-50 flex w-max max-w-54 -translate-x-1/2 items-center gap-2 rounded-[calc(var(--radius)*0.8)] bg-foreground px-2.5 py-1.5 text-left text-xs/4 font-medium text-background shadow-[0_8px_18px_-10px_rgb(0_0_0/0.45)] top-full mt-2 invisible opacity-0 transition-opacity delay-150 duration-100 group-hover/tip:visible group-hover/tip:opacity-100 group-has-focus-visible/tip:visible group-has-focus-visible/tip:opacity-100 group-data-dismissed/tip:invisible! group-data-dismissed/tip:opacity-0! motion-reduce:transition-none"
+      >Goes live at once</span
+    ></span
+  ><span data-tk="tooltip" class="group/tip relative inline-flex"
+    ><button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 size-10 p-0 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+      aria-label="Delete"
+      aria-describedby="tooltip-delete"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+        <path d="M3 6h18"></path>
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+      </svg></button
+    ><span
+      role="tooltip"
+      id="tooltip-delete"
+      class="pointer-events-none absolute left-1/2 z-50 flex w-max max-w-54 -translate-x-1/2 items-center gap-2 rounded-[calc(var(--radius)*0.8)] bg-foreground px-2.5 py-1.5 text-left text-xs/4 font-medium text-background shadow-[0_8px_18px_-10px_rgb(0_0_0/0.45)] top-full mt-2 invisible opacity-0 transition-opacity delay-150 duration-100 group-hover/tip:visible group-hover/tip:opacity-100 group-has-focus-visible/tip:visible group-has-focus-visible/tip:opacity-100 group-data-dismissed/tip:invisible! group-data-dismissed/tip:opacity-0! motion-reduce:transition-none"
+      >Delete<span class="text-background/70 tabular-nums">⌫</span></span
+    ></span
+  >
+</div>
+<script>
+  (function () {
+    var parts = {
+      tooltip: function tooltip(root) {
+        const off = new AbortController();
+        document.addEventListener(
+          "keydown",
+          (event) => {
+            if (event.key === "Escape" && root.matches(":hover, :focus-within"))
+              root.setAttribute("data-dismissed", "");
+          },
+          { signal: off.signal },
+        );
+        for (const type of ["pointerleave", "focusout"])
+          root.addEventListener(type, () => root.removeAttribute("data-dismissed"), { signal: off.signal });
+        return () => off.abort();
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

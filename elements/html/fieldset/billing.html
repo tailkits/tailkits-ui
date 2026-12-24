@@ -1,0 +1,75 @@
+<form class="w-full max-w-md">
+  <fieldset class="grid min-w-0 gap-3 disabled:opacity-60">
+    <legend class="p-0 text-base/6 font-semibold text-foreground">Billing details</legend>
+    <p class="mt-0.5 mb-1 text-sm/5 text-muted-foreground">This appears on your receipts.</p>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="grid min-w-0 gap-1.5">
+        <label class="text-sm/5 font-medium text-foreground" for="fieldset-first">First name</label
+        ><input
+          type="text"
+          class="block w-full min-w-0 appearance-none rounded-(--radius) bg-card px-3 py-2.5 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none placeholder:text-tk-faint placeholder:opacity-100 focus-visible:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+          id="fieldset-first"
+          autocomplete="given-name"
+          value="Elif"
+        />
+      </div>
+      <div class="grid min-w-0 gap-1.5">
+        <label class="text-sm/5 font-medium text-foreground" for="fieldset-last">Last name</label
+        ><input
+          type="text"
+          class="block w-full min-w-0 appearance-none rounded-(--radius) bg-card px-3 py-2.5 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none placeholder:text-tk-faint placeholder:opacity-100 focus-visible:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+          id="fieldset-last"
+          autocomplete="family-name"
+          value="Kaya"
+        />
+      </div>
+    </div>
+    <div class="grid min-w-0 gap-1.5">
+      <label class="text-sm/5 font-medium text-foreground" for="fieldset-company">Company</label
+      ><input
+        type="text"
+        class="block w-full min-w-0 appearance-none rounded-(--radius) bg-card px-3 py-2.5 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none placeholder:text-tk-faint placeholder:opacity-100 focus-visible:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+        id="fieldset-company"
+        placeholder="Optional"
+        autocomplete="organization"
+      />
+    </div>
+    <div class="grid min-w-0 gap-1.5">
+      <label class="text-sm/5 font-medium text-foreground" for="fieldset-country">Country</label
+      ><span class="relative block min-w-0"
+        ><select
+          class="block w-full min-w-0 cursor-pointer appearance-none rounded-(--radius) bg-card py-2.5 pr-9 pl-3 text-sm/5 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--foreground)] disabled:cursor-not-allowed disabled:bg-foreground/7 disabled:text-tk-faint aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)]"
+          id="fieldset-country"
+          autocomplete="country-name"
+        >
+          <option selected="">Türkiye</option>
+          <option>Germany</option>
+          <option>United States</option></select
+        ><svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="pointer-events-none absolute top-3 right-3 size-4 text-tk-faint"
+        >
+          <path d="m6 9 6 6 6-6"></path></svg
+      ></span>
+    </div>
+    <div class="mt-1 flex flex-wrap justify-end gap-2">
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+      >
+        Cancel</button
+      ><button
+        type="submit"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90"
+      >
+        Save
+      </button>
+    </div>
+  </fieldset>
+</form>

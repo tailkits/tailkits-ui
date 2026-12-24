@@ -1,0 +1,39 @@
+<div
+  class="grid justify-items-center gap-1.5 rounded-[calc(var(--radius)*1.6)] p-6 text-center border border-dashed border-tk-ph-line bg-tk-ph-bg w-full max-w-md"
+>
+  <span
+    aria-hidden="true"
+    class="mb-2 grid size-10 place-items-center rounded-[calc(var(--radius)*1.2)] bg-foreground/7 text-foreground [&_svg]:size-[18px]"
+    ><svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+      <path
+        d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"
+      ></path></svg
+  ></span>
+  <p class="text-base/6 font-semibold text-foreground">No submissions yet</p>
+  <p class="max-w-[30em] text-sm/5 text-muted-foreground">When someone sends a tool, it shows up here.</p>
+  <div class="mt-2 flex flex-wrap justify-center gap-2">
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-2 bg-primary text-primary-foreground hover:bg-primary/90"
+    >
+      Submit a tool</button
+    ><button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-2 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+    >
+      Read the guide
+    </button>
+  </div>
+</div>

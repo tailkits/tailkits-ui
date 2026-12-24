@@ -1,0 +1,34 @@
+<div class="flex flex-wrap items-center gap-4">
+  <div
+    role="radiogroup"
+    class="inline-flex max-w-full items-center overflow-hidden rounded-(--radius) border border-tk-secondary-line bg-secondary [&>label]:h-auto [&>label]:rounded-none [&>label]:px-3.5 [&>label]:py-[9px] [&>label]:-outline-offset-2 [&>label+label]:border-l [&>label+label]:border-tk-secondary-line"
+    aria-label="View"
+  >
+    <label
+      class="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-(--radius) px-2.5 text-sm/5 font-medium whitespace-nowrap text-muted-foreground outline-offset-2 outline-ring transition-colors select-none hover:text-foreground has-checked:bg-foreground/7 has-checked:text-foreground has-focus-visible:outline-2 has-disabled:pointer-events-none has-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0"
+      ><input type="radio" class="sr-only" name="toggle-view" value="list" />List</label
+    ><label
+      class="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-(--radius) px-2.5 text-sm/5 font-medium whitespace-nowrap text-muted-foreground outline-offset-2 outline-ring transition-colors select-none hover:text-foreground has-checked:bg-foreground/7 has-checked:text-foreground has-focus-visible:outline-2 has-disabled:pointer-events-none has-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0"
+      ><input type="radio" class="sr-only" name="toggle-view" checked="" value="board" />Board</label
+    ><label
+      class="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-(--radius) px-2.5 text-sm/5 font-medium whitespace-nowrap text-muted-foreground outline-offset-2 outline-ring transition-colors select-none hover:text-foreground has-checked:bg-foreground/7 has-checked:text-foreground has-focus-visible:outline-2 has-disabled:pointer-events-none has-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0"
+      ><input type="radio" class="sr-only" name="toggle-view" value="calendar" />Calendar</label
+    >
+  </div>
+  <div
+    role="radiogroup"
+    class="inline-flex max-w-full items-center overflow-hidden rounded-(--radius) border border-tk-secondary-line bg-secondary [&>label]:h-auto [&>label]:rounded-none [&>label]:-outline-offset-2 [&>label+label]:border-l [&>label+label]:border-tk-secondary-line [&>label]:px-3 [&>label]:py-[7px]"
+    aria-label="Span"
+  >
+    <label
+      class="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-(--radius) px-2.5 text-sm/5 font-medium whitespace-nowrap text-muted-foreground outline-offset-2 outline-ring transition-colors select-none hover:text-foreground has-checked:bg-foreground/7 has-checked:text-foreground has-focus-visible:outline-2 has-disabled:pointer-events-none has-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0"
+      ><input type="radio" class="sr-only" name="toggle-span" checked="" value="day" />Day</label
+    ><label
+      class="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-(--radius) px-2.5 text-sm/5 font-medium whitespace-nowrap text-muted-foreground outline-offset-2 outline-ring transition-colors select-none hover:text-foreground has-checked:bg-foreground/7 has-checked:text-foreground has-focus-visible:outline-2 has-disabled:pointer-events-none has-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0"
+      ><input type="radio" class="sr-only" name="toggle-span" value="week" />Week</label
+    ><label
+      class="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-(--radius) px-2.5 text-sm/5 font-medium whitespace-nowrap text-muted-foreground outline-offset-2 outline-ring transition-colors select-none hover:text-foreground has-checked:bg-foreground/7 has-checked:text-foreground has-focus-visible:outline-2 has-disabled:pointer-events-none has-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0"
+      ><input type="radio" class="sr-only" name="toggle-span" value="month" />Month</label
+    >
+  </div>
+</div>

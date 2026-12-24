@@ -1,0 +1,33 @@
+<div
+  class="grid justify-items-center gap-1.5 rounded-[calc(var(--radius)*1.6)] p-6 text-center shadow-[inset_0_0_0_1px_var(--border)] w-full max-w-md"
+>
+  <span
+    aria-hidden="true"
+    class="mb-2 grid size-10 place-items-center rounded-[calc(var(--radius)*1.2)] bg-foreground/7 text-foreground [&_svg]:size-[18px]"
+    ><svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" x2="12" y1="8" y2="12"></line>
+      <line x1="12" x2="12.01" y1="16" y2="16"></line></svg
+  ></span>
+  <p class="text-base/6 font-semibold text-foreground">This list did not load</p>
+  <p class="max-w-[30em] text-sm/5 text-muted-foreground">The connection dropped. Nothing is lost.</p>
+  <div class="mt-2 flex flex-wrap justify-center gap-2">
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-2 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12"
+    >
+      Try again
+    </button>
+  </div>
+</div>

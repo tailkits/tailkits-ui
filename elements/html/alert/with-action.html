@@ -1,0 +1,27 @@
+<div
+  role="status"
+  class="flex items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card p-4 text-left shadow-[inset_0_0_0_1px_var(--border)] w-full max-w-md"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="mt-px size-[18px] shrink-0 text-foreground"
+  >
+    <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.5v.5"></path>
+  </svg>
+  <div class="grid min-w-0 flex-auto gap-0.5">
+    <p class="text-sm/5 font-semibold text-foreground">A new version is ready</p>
+    <p class="text-sm/5 text-muted-foreground">Reload to get version 2.4.</p>
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-2 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12 mt-2 justify-self-start"
+    >
+      Reload
+    </button>
+  </div>
+</div>

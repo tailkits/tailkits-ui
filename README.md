@@ -1,17 +1,23 @@
-# Tailkits UI: free Tailwind CSS sections
+# Tailkits UI: free Tailwind CSS sections and elements
 
-58 free website sections from [Tailkits UI](https://tailkits.com/ui/) for Tailwind CSS v4 and shadcn/ui.
-Each one comes as plain HTML and as a React component, in light and dark, MIT licensed.
+58 free website sections and 48 free elements from [Tailkits UI](https://tailkits.com/ui/) for
+Tailwind CSS v4 and shadcn/ui. Each one comes as plain HTML and as a React component, in light and
+dark, MIT licensed.
 
 Tailkits UI has 400 sections in 36 categories: heroes, pricing, features, FAQ,
 waitlists, footers and more. 58 of them are free, and they are all in this repository.
 [See them live on tailkits.com](https://tailkits.com/ui/free/).
 
+The elements are the small parts the sections are made of: buttons, fields, menus, dialogs,
+tables. The 48 here come with 153 examples.
+[See them live on tailkits.com](https://tailkits.com/elements/).
+
 | Folder | What is in it |
 |---|---|
 | [`html/`](html) | the 58 sections as HTML, for any framework or template language |
 | [`react/`](react) | the same 58 as React components: the files `npx shadcn add` installs |
-| [`css/`](css) | `tailkits-v2.css`, the theme every section reads |
+| [`elements/`](elements) | the 48 elements: 153 examples as HTML and as React, and the 48 component files |
+| [`css/`](css) | `tailkits-v2.css`, the theme every section and element reads |
 | [`fonts/`](fonts) | Newsreader and Inter, the theme's fonts |
 | [`v1/`](v1) | the 34 free sections of the first Tailkits UI |
 
@@ -56,15 +62,76 @@ npx shadcn@latest add https://tailkits.com/r/theme-v2.json
 The files in `react/` are the same components, to read or to copy by hand. Copied by hand, a
 component needs `css/tailkits-v2.css` and the fonts, as the HTML does.
 
+## Use an element
+
+The set-up is the one above: the theme file and the fonts for HTML, nothing for shadcn/ui.
+
+- **HTML.** Paste an example from `elements/html/`, such as
+  [`button/variants.html`](elements/html/button/variants.html). Give `<body>` the classes
+  `bg-background font-sans text-foreground`, so the elements stand in the theme's font and ink.
+- **React.** Install one by its address, with no account:
+
+  ```bash
+  npx shadcn@latest add https://tailkits.com/r/button.json
+  ```
+
+  It writes `components/tailkits/ui/button.tsx`, in a folder of its own, so it does not replace a
+  component you have in `components/ui/`.
+
+[elements/README.md](elements/README.md) has a picture of each one, its code, and how to copy a
+component by hand.
+
 ## Restyle
 
-The sections take their colours, corners and fonts from CSS variables: shadcn's names
+The sections and elements take their colours, corners and fonts from CSS variables: shadcn's names
 (`--background`, `--foreground`, `--card`, `--primary`, `--muted`, `--accent`, `--border`,
 `--ring`, `--radius` and their pairs) and a few of v2's own, such as `--tk-font-heading`,
 `--tk-font-sans` and `--tk-faint`. The last part of `css/tailkits-v2.css` sets them all, for
 light and under `.dark`. Paste a shadcn theme over the shadcn names, or change any value, and
-every section follows. The free [DESIGN.md generator](https://tailkits.com/design-md/) turns a DESIGN.md into
+every section and element follows. The free [DESIGN.md generator](https://tailkits.com/design-md/) turns a DESIGN.md into
 a theme.
+
+## Elements
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://tailkits.com/elements/button/"><img src=".github/previews/elements/button.webp" width="250" alt="Button"></a>
+<br><b>Button</b>
+</td>
+<td width="33%" valign="top">
+<a href="https://tailkits.com/elements/tabs/"><img src=".github/previews/elements/tabs.webp" width="250" alt="Tabs"></a>
+<br><b>Tabs</b>
+</td>
+<td width="33%" valign="top">
+<a href="https://tailkits.com/elements/calendar/"><img src=".github/previews/elements/calendar.webp" width="250" alt="Calendar"></a>
+<br><b>Calendar</b>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://tailkits.com/elements/combobox/"><img src=".github/previews/elements/combobox.webp" width="250" alt="Combobox"></a>
+<br><b>Combobox</b>
+</td>
+<td width="33%" valign="top">
+<a href="https://tailkits.com/elements/menu/"><img src=".github/previews/elements/menu.webp" width="250" alt="Menu"></a>
+<br><b>Menu</b>
+</td>
+<td width="33%" valign="top">
+<a href="https://tailkits.com/elements/toast/"><img src=".github/previews/elements/toast.webp" width="250" alt="Toast"></a>
+<br><b>Toast</b>
+</td>
+</tr>
+</table>
+
+- **[Actions](elements/README.md#actions)** (5): [Button](https://tailkits.com/elements/button/), [Chip](https://tailkits.com/elements/chip/), [Tabs](https://tailkits.com/elements/tabs/), [Toggle Group](https://tailkits.com/elements/toggle-group/), [Pagination](https://tailkits.com/elements/pagination/)
+- **[Forms](elements/README.md#forms)** (15): [Field](https://tailkits.com/elements/field/), [Input](https://tailkits.com/elements/input/), [Textarea](https://tailkits.com/elements/textarea/), [Select](https://tailkits.com/elements/select/), [Checkbox](https://tailkits.com/elements/checkbox/), [Radio](https://tailkits.com/elements/radio/), [Switch](https://tailkits.com/elements/switch/), [Combobox](https://tailkits.com/elements/combobox/), [Input Group](https://tailkits.com/elements/input-group/), [Number Field](https://tailkits.com/elements/number-field/), [Code Field](https://tailkits.com/elements/code-field/), [Slider](https://tailkits.com/elements/slider/), [File Upload](https://tailkits.com/elements/file-upload/), [Fieldset](https://tailkits.com/elements/fieldset/), [Calendar](https://tailkits.com/elements/calendar/)
+- **[Overlays](elements/README.md#overlays)** (6): [Dialog](https://tailkits.com/elements/dialog/), [Drawer](https://tailkits.com/elements/drawer/), [Menu](https://tailkits.com/elements/menu/), [Popover](https://tailkits.com/elements/popover/), [Tooltip](https://tailkits.com/elements/tooltip/), [Toast](https://tailkits.com/elements/toast/)
+- **[Lists and data](elements/README.md#lists-and-data)** (11): [Badge](https://tailkits.com/elements/badge/), [Avatar](https://tailkits.com/elements/avatar/), [Card](https://tailkits.com/elements/card/), [Table](https://tailkits.com/elements/table/), [List Row](https://tailkits.com/elements/list-row/), [Data List](https://tailkits.com/elements/data-list/), [Stat](https://tailkits.com/elements/stat/), [Rating](https://tailkits.com/elements/rating/), [Timeline](https://tailkits.com/elements/timeline/), [Accordion](https://tailkits.com/elements/accordion/), [Alert](https://tailkits.com/elements/alert/)
+- **[Feedback](elements/README.md#feedback)** (5): [Skeleton](https://tailkits.com/elements/skeleton/), [Spinner](https://tailkits.com/elements/spinner/), [Progress](https://tailkits.com/elements/progress/), [Meter](https://tailkits.com/elements/meter/), [Empty State](https://tailkits.com/elements/empty-state/)
+- **[Text and small parts](elements/README.md#text-and-small-parts)** (6): [Typography](https://tailkits.com/elements/typography/), [Kbd](https://tailkits.com/elements/kbd/), [Code](https://tailkits.com/elements/code/), [Breadcrumb](https://tailkits.com/elements/breadcrumb/), [Steps](https://tailkits.com/elements/steps/), [Separator](https://tailkits.com/elements/separator/)
+
+[All 48 with pictures and code](elements/README.md).
 
 ## Sections
 
@@ -486,8 +553,8 @@ A picture opens the section's live preview.
 ## For coding agents
 
 - **MCP server.** `https://tailkits.com/mcp` is free and open, with no account. Claude Code, Cursor,
-  VS Code, Windsurf and other MCP clients search every section with it and get the real code of
-  the free ones. In Claude Code:
+  VS Code, Windsurf and other MCP clients search every section and element with it and get
+  the real code of the free ones. In Claude Code:
 
   ```bash
   claude mcp add --transport http tailkits https://tailkits.com/mcp
@@ -513,8 +580,10 @@ in the MCP server, the Claude Code plugin and the `@tailkits` registry. Yearly, 
 ## License
 
 The code in this repository is MIT licensed ([LICENSE](LICENSE)). The fonts are under the SIL
-Open Font License 1.1 (`fonts/OFL-Newsreader.txt`, `fonts/OFL-Inter.txt`). The pictures the
-sections load from tailkits.com, also seen in the previews above, are samples that show the
+Open Font License 1.1 (`fonts/OFL-Newsreader.txt`, `fonts/OFL-Inter.txt`). Icons in the
+elements' examples come from Lucide, under the ISC License
+([elements/LICENSE-lucide.txt](elements/LICENSE-lucide.txt)). The pictures the sections and
+elements load from tailkits.com, also seen in the previews above, are samples that show the
 layout: replace them with your own.
 
 Made by [Tailkits](https://tailkits.com/).

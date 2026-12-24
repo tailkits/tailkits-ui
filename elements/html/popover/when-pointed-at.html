@@ -1,0 +1,150 @@
+<p class="text-sm/5 text-muted-foreground">
+  Made by
+  <a
+    href="#"
+    data-popover="popover-maker"
+    data-hover=""
+    class="font-semibold text-foreground underline underline-offset-[3px]"
+    >Lumen UI</a
+  >
+</p>
+<div
+  id="popover-maker"
+  role="dialog"
+  popover="auto"
+  data-tk="popover"
+  data-align="start"
+  class="m-0 w-75 max-w-[calc(100vw-1rem)] rounded-[calc(var(--radius)*1.6)] bg-card p-4 text-left text-foreground shadow-tk-float"
+  aria-label="Lumen UI"
+>
+  <div class="grid gap-3">
+    <div class="flex items-center gap-3">
+      <span
+        class="inline-grid shrink-0 place-items-center overflow-hidden rounded-full font-semibold text-foreground shadow-[0_0_0_1px_var(--border)] size-10 text-sm bg-tk-av-2"
+        aria-hidden="true"
+        >LU</span
+      >
+      <div class="grid min-w-0">
+        <p class="text-sm/5 font-semibold text-foreground">Lumen UI</p>
+        <span class="text-sm/5 text-tk-faint">Maker since 2024</span>
+      </div>
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-(--radius) text-sm/5 font-medium whitespace-nowrap no-underline outline-offset-2 outline-ring transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 px-3 py-2 bg-secondary text-secondary-foreground shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] hover:bg-foreground/5 dark:hover:bg-foreground/12 ml-auto"
+      >
+        Follow
+      </button>
+    </div>
+    <p class="text-sm/5 text-muted-foreground">Templates and sections for product sites, made by a team of three.</p>
+    <div class="flex gap-2">
+      <span
+        class="inline-flex items-center rounded-full font-medium whitespace-nowrap [&_svg]:size-3.5 [&_svg]:shrink-0 h-6 gap-1 px-2 py-0.5 text-sm/5 bg-foreground/7 text-muted-foreground"
+        >12 products</span
+      ><span
+        class="inline-flex items-center rounded-full font-medium whitespace-nowrap [&_svg]:size-3.5 [&_svg]:shrink-0 h-6 gap-1 px-2 py-0.5 text-sm/5 bg-foreground/7 text-muted-foreground"
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"
+          ></path></svg
+        >4.9</span
+      >
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var parts = {
+      popover: function popover(root) {
+        if (!root.hasAttribute("popover")) return () => {};
+        const off = new AbortController();
+        const opener = () =>
+          root.id
+            ? document.querySelector('[popovertarget="' + root.id + '"], [data-popover="' + root.id + '"]')
+            : null;
+        const place = () => {
+          const button = opener();
+          if (!button) return;
+          const box = button.getBoundingClientRect();
+          const width = root.offsetWidth;
+          const height = root.offsetHeight;
+          const align = root.getAttribute("data-align");
+          const left =
+            align === "end" ? box.right - width : align === "center" ? box.left + box.width / 2 - width / 2 : box.left;
+          const under = box.bottom + 8;
+          const over = box.top - 8 - height;
+          root.style.left = Math.max(8, Math.min(left, window.innerWidth - width - 8)) + "px";
+          root.style.top = (under + height > window.innerHeight - 8 && over >= 8 ? over : under) + "px";
+        };
+        const whenOpen = () => {
+          if (root.matches(":popover-open")) place();
+        };
+        // hidden until it is in its place: the browser shows a popover before it tells the page
+        root.addEventListener(
+          "beforetoggle",
+          (event) => {
+            if (event.newState === "open") root.style.visibility = "hidden";
+          },
+          { signal: off.signal },
+        );
+        root.addEventListener(
+          "toggle",
+          (event) => {
+            if (event.newState !== "open") return;
+            place();
+            root.style.visibility = "";
+          },
+          { signal: off.signal },
+        );
+        window.addEventListener("resize", whenOpen, { signal: off.signal });
+        window.addEventListener("scroll", whenOpen, {
+          signal: off.signal,
+          capture: true,
+          passive: true,
+        });
+        // a card that opens when you point: a short wait both ways, so the pointer can cross the gap
+        let timer = 0;
+        const later = (open) => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(
+            () => {
+              if (open === root.matches(":popover-open")) return;
+              if (open) root.showPopover();
+              else root.hidePopover();
+            },
+            open ? 200 : 250,
+          );
+        };
+        const button = opener();
+        if (button && button.hasAttribute("data-hover")) {
+          for (const part of [button, root]) {
+            part.addEventListener("pointerenter", () => later(true), { signal: off.signal });
+            part.addEventListener("pointerleave", () => later(false), { signal: off.signal });
+          }
+          button.addEventListener("focus", () => later(true), { signal: off.signal });
+          button.addEventListener("blur", () => later(false), { signal: off.signal });
+        }
+        return () => {
+          window.clearTimeout(timer);
+          off.abort();
+        };
+      },
+    };
+    Object.keys(parts).forEach(function (name) {
+      document.querySelectorAll('[data-tk="' + name + '"]:not([data-tk-ready])').forEach(function (root) {
+        root.setAttribute("data-tk-ready", "");
+        parts[name](root);
+      });
+    });
+  })();
+</script>

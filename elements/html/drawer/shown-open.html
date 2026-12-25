@@ -121,10 +121,15 @@
           "click",
           (event) => {
             const opener = event.target.closest("[data-opens]");
-            if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) root.showModal();
+            if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) {
+              root.returnValue = "";
+              root.showModal();
+            }
           },
           { signal: off.signal },
         );
+        // Esc, also when the page's own code opened it
+        root.addEventListener("cancel", () => (root.returnValue = ""), { signal: off.signal });
         root.addEventListener(
           "click",
           (event) => {

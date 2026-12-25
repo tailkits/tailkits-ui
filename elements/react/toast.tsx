@@ -8,10 +8,41 @@ import { cn } from "@/lib/utils";
  * hidden, in their corner. Anything with data-toast="<a toast's id>" shows that toast; so does a
  * "toast:show" event sent on it. It goes away after its time (data-duration, 0 to stay) or at its
  * cross; the time waits while the pointer or the focus is on the toasts.
+ *
+ * A modal <dialog> makes everything outside it inert: a toast left in the page under one is dimmed,
+ * is not read out and cannot be pressed. So while a modal dialog is open the corner stands inside
+ * the topmost one, as a popover (over the dialog, still at the window's corner), and goes back to
+ * its place when the dialog closes.
  */
 function toast(root: HTMLElement) {
   const off = new AbortController();
+  const stage = root.querySelector<HTMLElement>("[data-toast-stage]")!;
   const timers = new Map<HTMLElement, number>();
+  // The topmost modal dialog: the one the focus is in, or the last one open.
+  const over = () => {
+    const modal = Array.from(document.querySelectorAll<HTMLDialogElement>("dialog[open]")).filter((dialog) => dialog.matches(":modal"));
+    return modal.reverse().find((dialog) => dialog.contains(document.activeElement)) ?? modal[0] ?? root;
+  };
+  const place = () => {
+    if (!("showPopover" in stage)) return;
+    const host = over();
+    if (stage.parentElement === host && stage.isConnected) return;
+    if (stage.hasAttribute("popover")) {
+      if (stage.matches(":popover-open")) stage.hidePopover();
+      stage.removeAttribute("popover");
+    }
+    host.append(stage);
+    if (host !== root) {
+      stage.setAttribute("popover", "manual");
+      stage.showPopover();
+    }
+  };
+  // A dialog opens or closes (its open attribute), or the dialog the corner stands in leaves the page.
+  const watch = new MutationObserver((changes) => {
+    if (!stage.isConnected || changes.some((change) => change.type === "attributes")) place();
+  });
+  watch.observe(document.documentElement, { attributes: true, attributeFilter: ["open"], childList: true, subtree: true });
+  place();
   let shown = 0;
   const hide = (item: HTMLElement) => {
     window.clearTimeout(timers.get(item));
@@ -24,23 +55,24 @@ function toast(root: HTMLElement) {
     if (time > 0) timers.set(item, window.setTimeout(() => hide(item), time));
   };
   const show = (item: HTMLElement) => {
+    place();
     // the newest stands last, without moving it in the page
     item.style.order = String(++shown);
     item.hidden = false;
     wait(item);
   };
   const pause = () => timers.forEach((timer) => window.clearTimeout(timer));
-  const resume = () => root.querySelectorAll<HTMLElement>("[data-toast-item]:not([hidden])").forEach(wait);
+  const resume = () => stage.querySelectorAll<HTMLElement>("[data-toast-item]:not([hidden])").forEach(wait);
   document.addEventListener(
     "click",
     (event) => {
       const opener = (event.target as HTMLElement).closest<HTMLElement>("[data-toast]");
       const item = opener ? document.getElementById(opener.getAttribute("data-toast") || "") : null;
-      if (item && root.contains(item)) show(item);
+      if (item && stage.contains(item)) show(item);
     },
     { signal: off.signal },
   );
-  root.addEventListener(
+  stage.addEventListener(
     "toast:show",
     (event) => {
       const item = (event.target as HTMLElement).closest<HTMLElement>("[data-toast-item]");
@@ -48,7 +80,7 @@ function toast(root: HTMLElement) {
     },
     { signal: off.signal },
   );
-  root.addEventListener(
+  stage.addEventListener(
     "click",
     (event) => {
       const cross = (event.target as HTMLElement).closest<HTMLElement>("[data-dismiss]");
@@ -57,31 +89,46 @@ function toast(root: HTMLElement) {
     },
     { signal: off.signal },
   );
-  root.addEventListener("pointerenter", pause, { signal: off.signal });
-  root.addEventListener("pointerleave", resume, { signal: off.signal });
-  root.addEventListener("focusin", pause, { signal: off.signal });
-  root.addEventListener("focusout", resume, { signal: off.signal });
+  stage.addEventListener("pointerenter", pause, { signal: off.signal });
+  stage.addEventListener("pointerleave", resume, { signal: off.signal });
+  stage.addEventListener("focusin", pause, { signal: off.signal });
+  stage.addEventListener("focusout", resume, { signal: off.signal });
   return () => {
     pause();
     off.abort();
+    watch.disconnect();
+    if (stage.parentElement !== root) {
+      if (stage.matches(":popover-open")) stage.hidePopover();
+      stage.removeAttribute("popover");
+      root.append(stage);
+    }
   };
 }
 
 export const behaviours = { toast };
 
-/** The corner the toasts show in: the bottom of the window, at the right on a wide one. Put it once in the page, with its toasts inside. */
+/**
+ * The corner the toasts show in: the bottom of the window, at the right on a wide one. Put it once
+ * in the page, with its toasts inside. What you pass (a class, an id, a ref) goes to the corner
+ * itself; the element around it only keeps its place in the page while it stands in a dialog.
+ */
 export function Toaster({ className, ...props }: React.ComponentProps<"div">) {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => toast(ref.current!), []);
   return (
-    <div
-      ref={ref}
-      data-tk="toast"
-      role="region"
-      aria-label="Notifications"
-      className={cn("pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-2 p-4 sm:items-end", className)}
-      {...props}
-    />
+    <div ref={ref} data-tk="toast" className="contents">
+      <div
+        data-toast-stage=""
+        role="region"
+        aria-label="Notifications"
+        className={cn(
+          // from top-auto to text-inherit: what a popover would bring of its own, taken off
+          "pointer-events-none fixed inset-x-0 top-auto bottom-0 z-50 m-0 flex h-auto w-auto max-w-none flex-col items-center gap-2 overflow-visible border-0 bg-transparent p-4 text-inherit sm:items-end",
+          className,
+        )}
+        {...props}
+      />
+    </div>
   );
 }
 

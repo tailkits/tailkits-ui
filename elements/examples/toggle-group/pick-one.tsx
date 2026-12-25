@@ -1,4 +1,3 @@
-import { List } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/tailkits/ui/toggle-group";
 
 export function ToggleGroupPickOne() {

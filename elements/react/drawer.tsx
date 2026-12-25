@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
  * data-opens="<the drawer's id>" opens it over the page; anything inside it with data-closes
  * closes it, and so does a click on the dark ground beside it. Esc, keeping the keyboard inside
  * and giving the focus back are the browser's own <dialog>.
+ *
+ * A closing button gives its data-closes as the returnValue. Esc and the dark ground give none: the
+ * browser would leave the word of the time before, and a page that acts on "delete" would act again.
  */
 function drawer(root: HTMLDialogElement) {
   const off = new AbortController();
@@ -15,10 +18,15 @@ function drawer(root: HTMLDialogElement) {
     "click",
     (event) => {
       const opener = (event.target as HTMLElement).closest<HTMLElement>("[data-opens]");
-      if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) root.showModal();
+      if (opener && root.id && opener.getAttribute("data-opens") === root.id && !root.open) {
+        root.returnValue = "";
+        root.showModal();
+      }
     },
     { signal: off.signal },
   );
+  // Esc, also when the page's own code opened it
+  root.addEventListener("cancel", () => (root.returnValue = ""), { signal: off.signal });
   root.addEventListener(
     "click",
     (event) => {

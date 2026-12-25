@@ -19,41 +19,20 @@
     Copy the link
   </button>
 </div>
-<div
-  data-tk="toast"
-  role="region"
-  aria-label="Notifications"
-  class="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-2 p-4 sm:items-end"
->
+<div data-tk="toast" class="contents">
   <div
-    id="toast-saved"
-    data-toast-item=""
-    data-duration="5000"
-    hidden=""
-    role="status"
-    class="pointer-events-auto flex w-90 max-w-full items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card py-3.5 pr-2.5 pl-4 text-left shadow-tk-float"
+    data-toast-stage=""
+    role="region"
+    aria-label="Notifications"
+    class="pointer-events-none fixed inset-x-0 top-auto bottom-0 z-50 m-0 flex h-auto w-auto max-w-none flex-col items-center gap-2 overflow-visible border-0 bg-transparent p-4 text-inherit sm:items-end"
   >
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="mt-px size-[18px] shrink-0 text-tk-good"
-    >
-      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.8 2.8L16 9.5"></path>
-    </svg>
-    <div class="grid min-w-0 flex-auto gap-0.5">
-      <p class="text-sm/5 font-semibold text-foreground">Changes saved</p>
-      <p class="text-sm/5 text-muted-foreground">Your profile is up to date.</p>
-    </div>
-    <button
-      type="button"
-      data-dismiss=""
-      aria-label="Dismiss"
-      class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 -mt-1 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
+    <div
+      id="toast-saved"
+      data-toast-item=""
+      data-duration="5000"
+      hidden=""
+      role="status"
+      class="pointer-events-auto flex w-90 max-w-full items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card py-3.5 pr-2.5 pl-4 text-left shadow-tk-float"
     >
       <svg
         aria-hidden="true"
@@ -62,47 +41,41 @@
         stroke="currentColor"
         stroke-width="1.75"
         stroke-linecap="round"
-        class="size-4"
+        stroke-linejoin="round"
+        class="mt-px size-[18px] shrink-0 text-tk-good"
       >
-        <path d="M6 6l12 12M18 6 6 18"></path>
+        <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.8 2.8L16 9.5"></path>
       </svg>
-    </button>
-  </div>
-  <div
-    id="toast-upload"
-    data-toast-item=""
-    data-duration="0"
-    hidden=""
-    role="alert"
-    class="pointer-events-auto flex w-90 max-w-full items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card py-3.5 pr-2.5 pl-4 text-left shadow-tk-float"
-  >
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="mt-px size-[18px] shrink-0 text-destructive"
-    >
-      <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V13M12 16v.5"></path>
-    </svg>
-    <div class="grid min-w-0 flex-auto gap-0.5">
-      <p class="text-sm/5 font-semibold text-foreground">The upload stopped</p>
-      <p class="text-sm/5 text-muted-foreground">logo.svg is larger than 1 MB.</p>
+      <div class="grid min-w-0 flex-auto gap-0.5">
+        <p class="text-sm/5 font-semibold text-foreground">Changes saved</p>
+        <p class="text-sm/5 text-muted-foreground">Your profile is up to date.</p>
+      </div>
       <button
         type="button"
-        class="mt-1.5 cursor-pointer justify-self-start rounded-sm text-sm/5 font-semibold text-foreground outline-offset-2 outline-ring hover:underline focus-visible:outline-2"
+        data-dismiss=""
+        aria-label="Dismiss"
+        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 -mt-1 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
       >
-        Try again
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
       </button>
     </div>
-    <button
-      type="button"
-      data-dismiss=""
-      aria-label="Dismiss"
-      class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 -mt-1 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
+    <div
+      id="toast-upload"
+      data-toast-item=""
+      data-duration="0"
+      hidden=""
+      role="alert"
+      class="pointer-events-auto flex w-90 max-w-full items-start gap-3 rounded-[calc(var(--radius)*1.6)] bg-card py-3.5 pr-2.5 pl-4 text-left shadow-tk-float"
     >
       <svg
         aria-hidden="true"
@@ -111,51 +84,80 @@
         stroke="currentColor"
         stroke-width="1.75"
         stroke-linecap="round"
-        class="size-4"
+        stroke-linejoin="round"
+        class="mt-px size-[18px] shrink-0 text-destructive"
       >
-        <path d="M6 6l12 12M18 6 6 18"></path>
+        <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V13M12 16v.5"></path>
       </svg>
-    </button>
-  </div>
-  <div
-    id="toast-copied"
-    data-toast-item=""
-    data-duration="3000"
-    hidden=""
-    role="status"
-    class="pointer-events-auto inline-flex max-w-full items-center gap-2.5 rounded-[calc(var(--radius)*1.4)] bg-foreground py-2 pr-2 pl-3.5 text-left text-sm/5 font-medium text-background shadow-[0_12px_30px_-16px_rgb(0_0_0/0.5)] [&_svg]:size-4 [&_svg]:shrink-0"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20 6 9 17l-5-5"></path></svg
-    >Link copied<button
-      type="button"
-      data-dismiss=""
-      aria-label="Dismiss"
-      class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 text-background/70 hover:bg-background/15 hover:text-background"
+      <div class="grid min-w-0 flex-auto gap-0.5">
+        <p class="text-sm/5 font-semibold text-foreground">The upload stopped</p>
+        <p class="text-sm/5 text-muted-foreground">logo.svg is larger than 1 MB.</p>
+        <button
+          type="button"
+          class="mt-1.5 cursor-pointer justify-self-start rounded-sm text-sm/5 font-semibold text-foreground outline-offset-2 outline-ring hover:underline focus-visible:outline-2"
+        >
+          Try again
+        </button>
+      </div>
+      <button
+        type="button"
+        data-dismiss=""
+        aria-label="Dismiss"
+        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 -mt-1 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div
+      id="toast-copied"
+      data-toast-item=""
+      data-duration="3000"
+      hidden=""
+      role="status"
+      class="pointer-events-auto inline-flex max-w-full items-center gap-2.5 rounded-[calc(var(--radius)*1.4)] bg-foreground py-2 pr-2 pl-3.5 text-left text-sm/5 font-medium text-background shadow-[0_12px_30px_-16px_rgb(0_0_0/0.5)] [&_svg]:size-4 [&_svg]:shrink-0"
     >
       <svg
-        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.75"
+        stroke-width="2"
         stroke-linecap="round"
-        class="size-4"
+        stroke-linejoin="round"
+        aria-hidden="true"
       >
-        <path d="M6 6l12 12M18 6 6 18"></path>
-      </svg>
-    </button>
+        <path d="M20 6 9 17l-5-5"></path></svg
+      >Link copied<button
+        type="button"
+        data-dismiss=""
+        aria-label="Dismiss"
+        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded-[calc(var(--radius)*0.7)] outline-offset-1 outline-ring transition-colors focus-visible:outline-2 text-background/70 hover:bg-background/15 hover:text-background"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 </div>
 <script>
@@ -163,7 +165,40 @@
     var parts = {
       toast: function toast(root) {
         const off = new AbortController();
+        const stage = root.querySelector("[data-toast-stage]");
         const timers = new Map();
+        // The topmost modal dialog: the one the focus is in, or the last one open.
+        const over = () => {
+          const modal = Array.from(document.querySelectorAll("dialog[open]")).filter((dialog) =>
+            dialog.matches(":modal"),
+          );
+          return modal.reverse().find((dialog) => dialog.contains(document.activeElement)) ?? modal[0] ?? root;
+        };
+        const place = () => {
+          if (!("showPopover" in stage)) return;
+          const host = over();
+          if (stage.parentElement === host && stage.isConnected) return;
+          if (stage.hasAttribute("popover")) {
+            if (stage.matches(":popover-open")) stage.hidePopover();
+            stage.removeAttribute("popover");
+          }
+          host.append(stage);
+          if (host !== root) {
+            stage.setAttribute("popover", "manual");
+            stage.showPopover();
+          }
+        };
+        // A dialog opens or closes (its open attribute), or the dialog the corner stands in leaves the page.
+        const watch = new MutationObserver((changes) => {
+          if (!stage.isConnected || changes.some((change) => change.type === "attributes")) place();
+        });
+        watch.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["open"],
+          childList: true,
+          subtree: true,
+        });
+        place();
         let shown = 0;
         const hide = (item) => {
           window.clearTimeout(timers.get(item));
@@ -180,23 +215,24 @@
             );
         };
         const show = (item) => {
+          place();
           // the newest stands last, without moving it in the page
           item.style.order = String(++shown);
           item.hidden = false;
           wait(item);
         };
         const pause = () => timers.forEach((timer) => window.clearTimeout(timer));
-        const resume = () => root.querySelectorAll("[data-toast-item]:not([hidden])").forEach(wait);
+        const resume = () => stage.querySelectorAll("[data-toast-item]:not([hidden])").forEach(wait);
         document.addEventListener(
           "click",
           (event) => {
             const opener = event.target.closest("[data-toast]");
             const item = opener ? document.getElementById(opener.getAttribute("data-toast") || "") : null;
-            if (item && root.contains(item)) show(item);
+            if (item && stage.contains(item)) show(item);
           },
           { signal: off.signal },
         );
-        root.addEventListener(
+        stage.addEventListener(
           "toast:show",
           (event) => {
             const item = event.target.closest("[data-toast-item]");
@@ -204,7 +240,7 @@
           },
           { signal: off.signal },
         );
-        root.addEventListener(
+        stage.addEventListener(
           "click",
           (event) => {
             const cross = event.target.closest("[data-dismiss]");
@@ -213,13 +249,19 @@
           },
           { signal: off.signal },
         );
-        root.addEventListener("pointerenter", pause, { signal: off.signal });
-        root.addEventListener("pointerleave", resume, { signal: off.signal });
-        root.addEventListener("focusin", pause, { signal: off.signal });
-        root.addEventListener("focusout", resume, { signal: off.signal });
+        stage.addEventListener("pointerenter", pause, { signal: off.signal });
+        stage.addEventListener("pointerleave", resume, { signal: off.signal });
+        stage.addEventListener("focusin", pause, { signal: off.signal });
+        stage.addEventListener("focusout", resume, { signal: off.signal });
         return () => {
           pause();
           off.abort();
+          watch.disconnect();
+          if (stage.parentElement !== root) {
+            if (stage.matches(":popover-open")) stage.hidePopover();
+            stage.removeAttribute("popover");
+            root.append(stage);
+          }
         };
       },
     };

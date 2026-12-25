@@ -1,4 +1,4 @@
-import { Share, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { Avatar } from "@/components/tailkits/ui/avatar";
 import { Badge } from "@/components/tailkits/ui/badge";
 import { Button } from "@/components/tailkits/ui/button";

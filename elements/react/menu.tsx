@@ -8,12 +8,15 @@ import { cn } from "@/lib/utils";
  * popover opens and closes it (a button with popovertarget="<the menu's id>", Esc, a click
  * outside). This function puts it under its button, moves the focus with the arrow keys, Home,
  * End and a typed letter, ticks the rows that can be ticked, and closes after a choice. The root
- * then sends "menu:select" with the row's data-value (or its words).
+ * then sends "menu:select" with the row's data-value (or its words). Several buttons may open
+ * one menu (a row of a list each): it stands under the one that was pressed.
  */
 function menu(root: HTMLElement) {
   if (!root.hasAttribute("popover")) return () => {};
   const off = new AbortController();
-  const opener = () => (root.id ? document.querySelector<HTMLElement>('[popovertarget="' + root.id + '"]') : null);
+  const openerOf = (at: EventTarget | null) => (root.id && at instanceof Element ? at.closest<HTMLElement>('[popovertarget="' + root.id + '"]') : null);
+  let pressed: HTMLElement | null = null;
+  const opener = () => (pressed && pressed.isConnected ? pressed : root.id ? document.querySelector<HTMLElement>('[popovertarget="' + root.id + '"]') : null);
   const rows = () => Array.from(root.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([disabled])'));
   const place = () => {
     const button = opener();
@@ -51,11 +54,29 @@ function menu(root: HTMLElement) {
   );
   window.addEventListener("resize", whenOpen, { signal: off.signal });
   window.addEventListener("scroll", whenOpen, { signal: off.signal, capture: true, passive: true });
+  // which of its buttons was pressed; open under one and pressed from another, it goes there
+  document.addEventListener(
+    "click",
+    (event) => {
+      const button = openerOf(event.target);
+      if (!button) return;
+      const moves = root.matches(":popover-open") && button !== opener();
+      pressed = button;
+      if (!moves) return;
+      event.preventDefault();
+      place();
+      const first = rows()[0];
+      if (first) first.focus();
+    },
+    { signal: off.signal, capture: true },
+  );
   document.addEventListener(
     "keydown",
     (event) => {
-      if (event.key === "ArrowDown" && event.target === opener() && !root.matches(":popover-open")) {
+      const button = event.key === "ArrowDown" ? openerOf(event.target) : null;
+      if (button && !root.matches(":popover-open")) {
         event.preventDefault();
+        pressed = button;
         root.showPopover();
       }
     },

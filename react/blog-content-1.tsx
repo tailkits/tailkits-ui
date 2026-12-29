@@ -32,10 +32,6 @@ export default function BlogContent1() {
                   </span>
                 </span>
                 <span className="inline-flex flex-wrap items-center gap-y-1 gap-x-2.5">
-                  <i
-                    className="w-1 h-1 bg-tk-faint rounded-full"
-                    aria-hidden="true"
-                  />
                   8 mins
                 </span>
               </div>

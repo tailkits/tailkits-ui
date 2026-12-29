@@ -23,7 +23,7 @@ export default function Contact1() {
             </div>
           </div>
           <form className="grid gap-4 content-start min-w-0 bg-card shadow-tk-float p-5 rounded-[calc(var(--radius)*1.8)] @min-[860px]/hero:p-7 @min-[860px]/hero:rounded-[calc(var(--radius)*2.2)]">
-            <div className="grid gap-4 @min-[860px]/hero:gap-3 @min-[860px]/hero:grid-cols-[1fr_1fr]">
+            <div className="grid gap-4 @min-[860px]/hero:gap-x-3 @min-[860px]/hero:grid-cols-[repeat(auto-fit,minmax(min(100%,168px),1fr))]">
               <div className="grid gap-1.5 min-w-0">
                 <label
                   className="text-sm/5 font-medium text-foreground"
@@ -85,7 +85,7 @@ export default function Contact1() {
               />
             </div>
             <button
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer text-primary-foreground justify-self-end not-italic py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer text-primary-foreground justify-self-end not-italic py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               type="submit"
             >
               Submit

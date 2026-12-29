@@ -21,7 +21,7 @@ export default function Newsletter1() {
           </div>
           <form className="flex gap-2 w-full max-w-[420px] flex-col @min-[860px]/hero:w-110 @min-[860px]/hero:max-w-full @min-[860px]/hero:flex-row">
             <label
-              className="flex-auto min-w-0 flex items-center gap-2 bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] text-tk-faint cursor-text py-2.5 px-3 rounded-(--radius)"
+              className="flex-auto min-w-0 flex items-center gap-2 bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] text-tk-faint cursor-text py-2.5 px-3 rounded-(--radius) focus-within:shadow-[inset_0_0_0_1.5px_var(--foreground)]"
               htmlFor="email-nl1"
             >
               <svg
@@ -50,7 +50,7 @@ export default function Newsletter1() {
               />
             </label>
             <button
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer text-primary-foreground not-italic py-2.5 px-4 rounded-(--radius) @min-[860px]/hero:flex-none focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer text-primary-foreground not-italic py-2.5 px-4 rounded-(--radius) @min-[860px]/hero:flex-none focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               type="submit"
             >
               Get started

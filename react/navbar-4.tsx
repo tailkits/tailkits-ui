@@ -68,8 +68,8 @@ export default function Navbar4() {
       data-tk-section="navbar-4"
     >
       <div className="p-3 @min-[860px]/hero:py-4 @min-[860px]/hero:px-[max(3rem,calc(50%_-_37rem))]">
-        <header className="relative z-1 flex items-center justify-between gap-4 bg-card shadow-tk-float pt-2 pr-2 pb-2 pl-4 rounded-[calc(var(--radius)*1.6)] @min-[860px]/hero:grid @min-[860px]/hero:gap-8 @min-[860px]/hero:grid-cols-[minmax(0px,1fr)_auto_minmax(0px,1fr)] @min-[860px]/hero:pt-2.5 @min-[860px]/hero:pr-2.5 @min-[860px]/hero:pb-2.5 @min-[860px]/hero:pl-5 @min-[860px]/hero:rounded-[calc(var(--radius)*2.2)]">
-          <div className="flex items-center gap-2 min-w-0 @min-[860px]/hero:gap-8">
+        <header className="relative z-1 flex items-center justify-between gap-4 bg-card shadow-tk-float pt-2 pr-2 pb-2 pl-4 rounded-[calc(var(--radius)*1.6)] @min-[860px]/hero:pt-2.5 @min-[860px]/hero:pr-2.5 @min-[860px]/hero:pb-2.5 @min-[860px]/hero:pl-5 @min-[860px]/hero:rounded-[calc(var(--radius)*2.2)] @min-[1024px]/hero:grid @min-[1024px]/hero:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
+          <div className="flex items-center gap-2 min-w-0 @min-[1024px]/hero:gap-[min(32px,2.5cqw)]">
             <a
               className="inline-flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[-0.01em] focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               href="#"
@@ -84,12 +84,12 @@ export default function Navbar4() {
               <span>saaslandings</span>
             </a>
             <span
-              className="hidden flex-none w-[1px] h-4 bg-tk-secondary-line @min-[860px]/hero:block"
+              className="hidden flex-none w-[1px] h-4 bg-tk-secondary-line @min-[1024px]/hero:block"
               aria-hidden="true"
             />
           </div>
           <nav aria-label="Main">
-            <ul className="hidden items-center gap-0.5 list-none @min-[860px]/hero:flex">
+            <ul className="hidden items-center gap-0.5 list-none @min-[1024px]/hero:flex">
               <li>
                 <a
                   className="text-tk-nav-ink inline-flex items-center gap-1.5 bg-none not-italic font-medium text-sm/5 font-sans whitespace-nowrap cursor-pointer py-2 px-3 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground hover:[background-color:var(--mute)] aria-[current=page]:text-foreground aria-[current=page]:bg-card aria-[current=page]:shadow-[inset_0_0_0_1px_var(--border)]"
@@ -147,14 +147,14 @@ export default function Navbar4() {
               </li>
             </ul>
           </nav>
-          <div className="flex items-center gap-2 min-w-0 @min-[860px]/hero:gap-8 @min-[860px]/hero:justify-self-end">
+          <div className="flex items-center gap-2 min-w-0 @min-[1024px]/hero:gap-[min(32px,2.5cqw)] @min-[1024px]/hero:justify-self-end">
             <span
-              className="hidden flex-none w-[1px] h-4 bg-tk-secondary-line @min-[860px]/hero:block"
+              className="hidden flex-none w-[1px] h-4 bg-tk-secondary-line @min-[1024px]/hero:block"
               aria-hidden="true"
             />
             <div className="flex items-center gap-2 min-w-0">
               <a
-                className="text-secondary-foreground hidden items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) @min-[860px]/hero:inline-flex focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
+                className="text-secondary-foreground hidden items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) @min-[1024px]/hero:inline-flex focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                 href="#"
               >
                 Log in
@@ -169,7 +169,7 @@ export default function Navbar4() {
                 </span>
               </a>
               <button
-                className="w-9 h-9 text-foreground relative flex-none bg-none cursor-pointer leading-[normal] rounded-(--radius) @min-[860px]/hero:hidden focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] aria-[expanded=true]:[background-color:var(--mute)] before:content-[''] before:absolute before:left-[9px] before:w-4.5 before:h-0.5 before:top-3.5 before:[background:linear-gradient(currentcolor,currentcolor)_center_top_/_100%_1.5px_no-repeat] before:[transform-origin:50%_0.75px] before:[transition:top_0.18s,transform_0.18s] aria-[expanded=true]:before:top-[17.25px] aria-[expanded=true]:before:[transform:rotate(45deg)] motion-reduce:before:transition-none after:content-[''] after:absolute after:left-[9px] after:w-4.5 after:h-0.5 after:top-[21px] after:[background:linear-gradient(currentcolor,currentcolor)_center_top_/_100%_1.5px_no-repeat] after:[transform-origin:50%_0.75px] after:[transition:top_0.18s,transform_0.18s] aria-[expanded=true]:after:top-[17.25px] aria-[expanded=true]:after:[transform:rotate(-45deg)] motion-reduce:after:transition-none"
+                className="w-9 h-9 text-foreground relative flex-none bg-none cursor-pointer leading-[normal] rounded-(--radius) @min-[860px]/hero:block @min-[1024px]/hero:hidden focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] aria-[expanded=true]:[background-color:var(--mute)] before:content-[''] before:absolute before:left-[9px] before:w-4.5 before:h-0.5 before:top-3.5 before:[background:linear-gradient(currentcolor,currentcolor)_center_top_/_100%_1.5px_no-repeat] before:[transform-origin:50%_0.75px] before:[transition:top_0.18s,transform_0.18s] aria-[expanded=true]:before:top-[17.25px] aria-[expanded=true]:before:[transform:rotate(45deg)] motion-reduce:before:transition-none after:content-[''] after:absolute after:left-[9px] after:w-4.5 after:h-0.5 after:top-[21px] after:[background:linear-gradient(currentcolor,currentcolor)_center_top_/_100%_1.5px_no-repeat] after:[transform-origin:50%_0.75px] after:[transition:top_0.18s,transform_0.18s] aria-[expanded=true]:after:top-[17.25px] aria-[expanded=true]:after:[transform:rotate(-45deg)] motion-reduce:after:transition-none"
                 type="button"
                 data-nav-toggle=""
                 aria-expanded="false"
@@ -180,7 +180,7 @@ export default function Navbar4() {
           </div>
         </header>
         <div
-          className="grid gap-2 mt-2 bg-card shadow-tk-float p-2 rounded-[calc(var(--radius)*1.6)] @min-[860px]/hero:hidden"
+          className="grid gap-2 mt-2 bg-card shadow-tk-float p-2 rounded-[calc(var(--radius)*1.6)] @min-[1024px]/hero:hidden"
           id="nv-menu-4"
           data-nav-sheet=""
           hidden

@@ -132,7 +132,7 @@ export default function ResetPassword1() {
       <section className="relative grid">
         <div className="flex flex-col items-center w-full max-w-[400px] mx-auto text-center py-14 px-5 @min-[860px]/hero:py-24">
           <a
-            className="inline-flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[-0.01em] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="inline-flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[-0.01em] focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             <svg
@@ -173,7 +173,7 @@ export default function ResetPassword1() {
               />
             </div>
             <button
-              className="inline-flex items-center justify-center gap-2 mt-1.5 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer text-primary-foreground w-full not-italic py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="inline-flex items-center justify-center gap-2 mt-1.5 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer text-primary-foreground w-full not-italic py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               type="submit"
             >
               Send reset link
@@ -186,7 +186,7 @@ export default function ResetPassword1() {
             />
           </form>
           <a
-            className="text-foreground inline-flex items-center gap-1.5 text-sm/5 font-semibold mt-7 focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="text-foreground inline-flex items-center gap-1.5 text-sm/5 font-semibold mt-7 focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             <svg

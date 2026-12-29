@@ -10,7 +10,7 @@ export default function Footer1() {
           <div className="grid gap-8 @min-[860px]/hero:gap-16 @min-[860px]/hero:grid-cols-[minmax(0px,4fr)_minmax(0px,7fr)]">
             <div className="grid gap-4 content-start justify-items-start">
               <a
-                className="inline-flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[-0.01em] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                className="inline-flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[-0.01em] focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                 href="#"
               >
                 <svg
@@ -34,7 +34,7 @@ export default function Footer1() {
                 <ul className="list-none grid gap-1.5">
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Home
@@ -45,7 +45,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Features
@@ -53,7 +53,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Blog
@@ -61,7 +61,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Services
@@ -76,7 +76,7 @@ export default function Footer1() {
                 <ul className="list-none grid gap-1.5">
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Overview
@@ -84,7 +84,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Financial modeling
@@ -92,7 +92,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Expense tracking
@@ -110,7 +110,7 @@ export default function Footer1() {
                 <ul className="list-none grid gap-1.5">
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Design process
@@ -118,7 +118,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Business process
@@ -126,7 +126,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Rewards
@@ -137,7 +137,7 @@ export default function Footer1() {
                   </li>
                   <li className="flex flex-wrap items-center gap-1.5">
                     <a
-                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                      className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                       href="#"
                     >
                       Pricing
@@ -155,7 +155,7 @@ export default function Footer1() {
             <ul className="list-none flex flex-wrap items-center gap-y-2 gap-x-5">
               <li>
                 <a
-                  className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                  className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                   href="#"
                 >
                   Terms of use
@@ -163,7 +163,7 @@ export default function Footer1() {
               </li>
               <li>
                 <a
-                  className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                  className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                   href="#"
                 >
                   Privacy policy
@@ -171,7 +171,7 @@ export default function Footer1() {
               </li>
               <li>
                 <a
-                  className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px] hover:text-foreground"
+                  className="text-muted-foreground font-medium whitespace-nowrap focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px] hover:text-foreground"
                   href="#"
                 >
                   Contact us
@@ -217,7 +217,7 @@ export default function Footer1() {
               <ul className="list-none -mx-2 flex gap-0.5">
                 <li>
                   <a
-                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                     href="#"
                     aria-label="X"
                   >
@@ -232,7 +232,7 @@ export default function Footer1() {
                 </li>
                 <li>
                   <a
-                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                     href="#"
                     aria-label="Instagram"
                   >
@@ -249,7 +249,7 @@ export default function Footer1() {
                 </li>
                 <li>
                   <a
-                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                     href="#"
                     aria-label="LinkedIn"
                   >
@@ -265,7 +265,7 @@ export default function Footer1() {
                 </li>
                 <li>
                   <a
-                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                    className="text-foreground grid place-items-center w-9 h-9 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                     href="#"
                     aria-label="Community"
                   >

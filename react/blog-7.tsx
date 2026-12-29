@@ -83,7 +83,7 @@ export default function Blog7() {
         <div className="grid gap-4 mt-8 @min-[860px]/hero:gap-y-6 @min-[860px]/hero:mt-12 @min-[860px]/hero:grid-cols-3">
           <article className="bl-card flex flex-col min-w-0 overflow-hidden bg-card shadow-[inset_0_0_0_1px_var(--border)] rounded-[calc(var(--radius)*1.8)] @min-[860px]/hero:rounded-[calc(var(--radius)*2.2)]">
             <div
-              className="relative flex-none h-auto overflow-hidden aspect-[16/9] rounded-none [background-color:var(--g0)] bg-[image:radial-gradient(70%_110%_at_-4%_50%,var(--g2)_0%,transparent_70%),radial-gradient(70%_80%_at_100%_0%,var(--g1)_0%,transparent_70%)] [border-bottom:1px_solid_var(--border)]"
+              className="relative flex-none h-auto overflow-hidden aspect-[16/9] rounded-none [background-color:var(--g0)] bg-[image:radial-gradient(70%_110%_at_-4%_50%,var(--g2)_0%,transparent_70%),radial-gradient(70%_80%_at_100%_0%,var(--g1)_0%,transparent_70%)] [border-bottom:1px_solid_var(--border)] [background-origin:border-box]"
               aria-hidden="true"
             />
             <div className="flex flex-col flex-auto min-w-0 p-4 @min-[860px]/hero:p-5">
@@ -125,7 +125,7 @@ export default function Blog7() {
           </article>
           <article className="bl-card flex flex-col min-w-0 overflow-hidden bg-card shadow-[inset_0_0_0_1px_var(--border)] rounded-[calc(var(--radius)*1.8)] @min-[860px]/hero:rounded-[calc(var(--radius)*2.2)]">
             <div
-              className="relative flex-none h-auto overflow-hidden aspect-[16/9] rounded-none [background-color:var(--g0)] bg-[image:radial-gradient(80%_90%_at_0%_0%,var(--g1)_0%,transparent_70%),radial-gradient(80%_90%_at_100%_100%,var(--g2)_0%,transparent_70%)] [border-bottom:1px_solid_var(--border)]"
+              className="relative flex-none h-auto overflow-hidden aspect-[16/9] rounded-none [background-color:var(--g0)] bg-[image:radial-gradient(80%_90%_at_0%_0%,var(--g1)_0%,transparent_70%),radial-gradient(80%_90%_at_100%_100%,var(--g2)_0%,transparent_70%)] [border-bottom:1px_solid_var(--border)] [background-origin:border-box]"
               aria-hidden="true"
             />
             <div className="flex flex-col flex-auto min-w-0 p-4 @min-[860px]/hero:p-5">
@@ -170,7 +170,7 @@ export default function Blog7() {
           </article>
           <article className="bl-card flex flex-col min-w-0 overflow-hidden bg-card shadow-[inset_0_0_0_1px_var(--border)] rounded-[calc(var(--radius)*1.8)] @min-[860px]/hero:rounded-[calc(var(--radius)*2.2)]">
             <div
-              className="relative flex-none h-auto overflow-hidden aspect-[16/9] rounded-none [background-color:var(--g0)] bg-[image:radial-gradient(90%_80%_at_50%_114%,var(--g1)_0%,transparent_70%),radial-gradient(60%_70%_at_100%_0%,var(--g2)_0%,transparent_70%)] [border-bottom:1px_solid_var(--border)]"
+              className="relative flex-none h-auto overflow-hidden aspect-[16/9] rounded-none [background-color:var(--g0)] bg-[image:radial-gradient(90%_80%_at_50%_114%,var(--g1)_0%,transparent_70%),radial-gradient(60%_70%_at_100%_0%,var(--g2)_0%,transparent_70%)] [border-bottom:1px_solid_var(--border)] [background-origin:border-box]"
               aria-hidden="true"
             />
             <div className="flex flex-col flex-auto min-w-0 p-4 @min-[860px]/hero:p-5">

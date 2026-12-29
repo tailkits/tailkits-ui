@@ -125,7 +125,7 @@ export default function Pricing6() {
               </li>
             </ul>
             <a
-              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) [place-self:flex-start_start] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) [place-self:flex-start_start] focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               href="#"
             >
               All features
@@ -142,7 +142,7 @@ export default function Pricing6() {
             </a>
             <div className="grid gap-2.5 mt-auto @min-[860px]/hero:self-end">
               <a
-                className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] w-full py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] w-full py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                 href="#"
               >
                 Purchase
@@ -273,7 +273,7 @@ export default function Pricing6() {
               </li>
             </ul>
             <a
-              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) [place-self:flex-start_start] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) [place-self:flex-start_start] focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               href="#"
             >
               All features
@@ -290,7 +290,7 @@ export default function Pricing6() {
             </a>
             <div className="grid gap-2.5 mt-auto @min-[860px]/hero:self-end">
               <a
-                className="text-primary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer w-full py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                className="text-primary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer w-full py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                 href="#"
               >
                 Purchase
@@ -419,7 +419,7 @@ export default function Pricing6() {
               </li>
             </ul>
             <a
-              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) [place-self:flex-start_start] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2 px-3 rounded-(--radius) [place-self:flex-start_start] focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               href="#"
             >
               All features
@@ -436,7 +436,7 @@ export default function Pricing6() {
             </a>
             <div className="grid gap-2.5 mt-auto @min-[860px]/hero:self-end">
               <a
-                className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] w-full py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+                className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] w-full py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
                 href="#"
               >
                 Purchase

@@ -73,7 +73,7 @@ export default function Hero18() {
       />
       <header className="relative z-2 flex items-center justify-between gap-4 mt-3 mx-3 bg-card shadow-tk-float pt-1.5 pr-1.5 pb-1.5 pl-3.5 rounded-[calc(var(--radius)*1.4)] @min-[860px]/hero:gap-5 @min-[860px]/hero:pl-4 @min-[860px]/hero:mt-4 @min-[860px]/hero:mx-auto @min-[860px]/hero:grid-cols-[1fr_auto_1fr] @min-[860px]/hero:w-fit">
         <a
-          className="inline-flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[-0.01em] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+          className="inline-flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[-0.01em] focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
           href="#"
         >
           <svg
@@ -90,19 +90,19 @@ export default function Hero18() {
           aria-label="Main"
         >
           <a
-            className="text-tk-nav-ink text-sm/5 font-medium py-2 px-3 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="text-tk-nav-ink text-sm/5 font-medium py-2 px-3 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             Features
           </a>
           <a
-            className="text-tk-nav-ink text-sm/5 font-medium py-2 px-3 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="text-tk-nav-ink text-sm/5 font-medium py-2 px-3 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             Pricing
           </a>
           <a
-            className="text-tk-nav-ink text-sm/5 font-medium py-2 px-3 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="text-tk-nav-ink text-sm/5 font-medium py-2 px-3 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             Docs
@@ -110,7 +110,7 @@ export default function Hero18() {
         </nav>
         <div className="flex items-center gap-2 @min-[860px]/hero:justify-self-end">
           <a
-            className="text-primary-foreground hidden items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer py-2 px-3 rounded-(--radius) @min-[390px]/hero:inline-flex focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="text-primary-foreground hidden items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer py-2 px-3 rounded-(--radius) @min-[390px]/hero:inline-flex focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             Start free
@@ -171,7 +171,7 @@ export default function Hero18() {
       <section className="pt-14 px-5 pb-18 @min-[860px]/hero:pt-28 @min-[860px]/hero:px-[max(3rem,calc(50%_-_37rem))] @min-[860px]/hero:pb-32">
         <div className="grid gap-4 justify-items-center min-w-0 text-center @min-[860px]/hero:gap-6">
           <a
-            className="text-secondary-foreground inline-flex items-center gap-1.5 text-sm/5 font-medium bg-card shadow-[inset_0_0_0_1px_var(--border)] py-1 px-2.5 rounded-full focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="text-secondary-foreground inline-flex items-center gap-1.5 text-sm/5 font-medium bg-card shadow-[inset_0_0_0_1px_var(--border)] py-1 px-2.5 rounded-full focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             Introducing saaslandings
@@ -198,7 +198,7 @@ export default function Hero18() {
           </p>
           <div className="flex flex-wrap items-center gap-3 mt-2 justify-center">
             <a
-              className="text-primary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="text-primary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-primary cursor-pointer py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               href="#"
             >
               Start free
@@ -214,7 +214,7 @@ export default function Hero18() {
               </svg>
             </a>
             <a
-              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="text-secondary-foreground inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm/5 font-medium bg-secondary cursor-pointer shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] py-2.5 px-4 rounded-(--radius) focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               href="#"
             >
               Learn more

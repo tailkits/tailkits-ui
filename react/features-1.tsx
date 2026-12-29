@@ -5,7 +5,7 @@ export default function Features1() {
         <div className="relative overflow-hidden grid gap-7 py-7 px-5 rounded-[calc(var(--radius)*1.8)] [background:radial-gradient(70%_90%_at_0%_0%,var(--g1)_0%,transparent_72%),radial-gradient(70%_90%_at_100%_100%,var(--g2)_0%,transparent_72%),var(--g0)] @min-[860px]/hero:gap-14 @min-[860px]/hero:grid-cols-[minmax(0px,5fr)_minmax(0px,7fr)] @min-[860px]/hero:items-center @min-[860px]/hero:py-16 @min-[860px]/hero:px-[max(3.5rem,calc(50%_-_36.5rem))] @min-[860px]/hero:rounded-[calc(var(--radius)*2.4)]">
           <div className="grid gap-4 justify-items-start @min-[860px]/hero:gap-5">
             <a
-              className="text-secondary-foreground inline-flex items-center gap-1.5 text-sm/5 font-medium bg-card shadow-[inset_0_0_0_1px_var(--border)] py-1 px-2.5 rounded-full focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+              className="text-secondary-foreground inline-flex items-center gap-1.5 text-sm/5 font-medium bg-card shadow-[inset_0_0_0_1px_var(--border)] py-1 px-2.5 rounded-full focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
               href="#"
             >
               Features

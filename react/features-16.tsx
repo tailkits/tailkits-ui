@@ -4,7 +4,7 @@ export default function Features16() {
       <section className="relative pt-12 px-5 @min-[860px]/hero:pt-20 @min-[860px]/hero:px-[max(3rem,calc(50%_-_37rem))]">
         <div className="grid gap-4 justify-items-center text-center @min-[860px]/hero:gap-5">
           <a
-            className="text-secondary-foreground inline-flex items-center gap-1.5 text-sm/5 font-medium bg-card shadow-[inset_0_0_0_1px_var(--border)] py-1 px-2.5 rounded-full focus-visible:[outline:2px_solid_var(--accent)] focus-visible:outline-offset-[2px]"
+            className="text-secondary-foreground inline-flex items-center gap-1.5 text-sm/5 font-medium bg-card shadow-[inset_0_0_0_1px_var(--border)] py-1 px-2.5 rounded-full focus-visible:[outline:2px_solid_var(--foreground)] focus-visible:outline-offset-[2px]"
             href="#"
           >
             Features

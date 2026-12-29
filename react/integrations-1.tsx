@@ -104,7 +104,7 @@ export default function Integrations1() {
             action="#"
           >
             <label
-              className="flex-auto min-w-0 flex items-center gap-2 bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] text-tk-faint cursor-text w-full py-2.5 px-3 rounded-(--radius)"
+              className="flex-auto min-w-0 flex items-center gap-2 bg-card shadow-[inset_0_0_0_1px_var(--tk-secondary-line)] text-tk-faint cursor-text w-full py-2.5 px-3 rounded-(--radius) focus-within:shadow-[inset_0_0_0_1.5px_var(--foreground)]"
               htmlFor="i1-q"
             >
               <svg
